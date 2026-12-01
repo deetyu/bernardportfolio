@@ -14,7 +14,7 @@
     --popover: 45 20% 96%;
     --popover-foreground: 0 0% 5%;
 
-    --primary: 0 0% 5%;
+    --primary: 215.510204 36.296296% 26.470588%;
     --primary-foreground: 45 20% 96%;
 
     --secondary: 42 16% 92%;
@@ -31,7 +31,7 @@
 
     --border: 40 12% 84%;
     --input: 40 12% 84%;
-    --ring: 0 0% 18%;
+    --ring: 215.510204 36.296296% 26.470588%;
 
     --radius: 0rem;
 
@@ -45,6 +45,7 @@
     --divider: 40 12% 84%;
 
     --surface-glow: 0 0% 100%;
+    --portfolio-shadow: 0 24px 80px hsl(var(--ink) / 0.16);
 
     /* Sidebar */
     --sidebar-background: 42 18% 94%;
@@ -74,7 +75,7 @@
 
   /* Typography — Cormorant serif display */
   h1, h2, h3, h4 {
-    @apply font-serif tracking-[-0.02em];
+    @apply font-serif tracking-normal;
   }
 
   h1 {
@@ -95,6 +96,7 @@
 
   html {
     scroll-behavior: smooth;
+    scroll-padding-top: 100px;
   }
 
   ::selection {
@@ -103,6 +105,21 @@
 }
 
 @layer components {
+  .portfolio-wrap {
+    @apply mx-auto w-full max-w-[1440px] px-6 md:px-12 lg:px-20;
+  }
+  .portfolio-section {
+    @apply py-16 md:py-24;
+  }
+  .portfolio-label {
+    @apply text-[11px] font-medium uppercase tracking-normal text-muted-foreground;
+  }
+  .portfolio-section-title {
+    @apply text-4xl leading-none md:text-5xl lg:text-6xl;
+  }
+  .portfolio-dialog {
+    box-shadow: var(--portfolio-shadow);
+  }
   .eyebrow {
     @apply text-[11px] font-sans font-medium uppercase tracking-[0.2em] text-ink-muted;
   }
@@ -291,8 +308,9 @@
 
 
 @media (prefers-reduced-motion: reduce) {
-  .marquee-track { animation: none; }
-  * { transition-duration: 0.01ms !important; }
+  html { scroll-behavior: auto; }
+  .marquee-track, .marquee-inner { animation: none; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
 }
 
 

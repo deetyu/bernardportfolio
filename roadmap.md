@@ -38,3 +38,10 @@
 - [ ] Add an EN / ES control across desktop and mobile, keeping the current page and chosen language on navigation and refresh.
 - [ ] Translate all live pages, project narratives, captions, placeholder labels, and accessibility text; preserve names, links, artwork and downloadable documents.
 - [ ] Test translation coverage and verify switching across every project and main page.
+
+# Single-page portfolio redesign
+
+- [ ] Replace the homepage with fixed numbered navigation, an editorial hero and a filtered project grid using existing images.
+- [ ] Add Systems, Exploration, Process and Contact sections, including email copy and current social links.
+- [ ] Open case studies in accessible overlays with identity details, applications, honest results and next-project navigation; preserve shared project URLs.
+- [ ] Verify the complete experience and EN / ES switching on desktop and mobile.

@@ -1,257 +1,128 @@
-import { Link } from "react-router-dom";
-import { ArrowUpRight } from "lucide-react";
-import { Layout } from "@/components/layout/Layout";
+import { useEffect, useRef, useState } from "react";
+import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
+import { ArrowUpRight, ArrowDown, ArrowUp, Check, Copy } from "lucide-react";
+import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { MaskReveal } from "@/components/shared/MaskReveal";
+import { ProjectCard } from "@/components/shared/ProjectCard";
+import { PortfolioHeader } from "@/components/portfolio/PortfolioHeader";
+import { CaseStudyOverlay } from "@/components/portfolio/CaseStudyOverlay";
+import { useLanguage } from "@/components/portfolio/LanguageProvider";
+import { EMAIL, explorations, filterProjects, filters, portfolioProjects, processSteps, socials, systemSteps, type ProjectFilter } from "@/data/portfolio";
+import sturioDetail from "@/assets/projects/sturio-detail-1.jpg";
 
-import aryaHero from "@/assets/projects/arya-hero.jpg";
-import sturioHero from "@/assets/projects/sturio-hero.jpg";
-import haciendaHero from "@/assets/projects/hacienda-hero.jpg";
-import flowersPaid from "@/assets/projects/flowers-paid.jpg";
-
-const projects = [
-  {
-    number: "01",
-    title: "AR•YA Cosmetics",
-    category: "Identity · Packaging · Digital",
-    image: aryaHero,
-    slug: "arya-cosmetics",
-  },
-  {
-    number: "02",
-    title: "Sturio",
-    category: "Visual System · B2B",
-    image: sturioHero,
-    slug: "sturio",
-  },
-  {
-    number: "03",
-    title: "Ex Hacienda de Cedros",
-    category: "Identity · Hospitality",
-    image: haciendaHero,
-    slug: "ex-hacienda-de-cedros",
-  },
-  {
-    number: "04",
-    title: "Girasolía",
-    category: "Identity · Social · Campaign",
-    image: flowersPaid,
-    slug: "girasolia",
-  },
-];
-
-const services = [
-  {
-    title: "Visual Identity",
-    text: "Logos, typography, color and graphic languages that give brands a clear, scalable foundation.",
-  },
-  {
-    title: "Brand Applications",
-    text: "Extending identity across packaging, signage, stationery and physical touchpoints with consistency.",
-  },
-  {
-    title: "Art Direction",
-    text: "Campaigns, social content and visual pieces built on the same brand system.",
-  },
-];
-
-const tools = [
-  "Illustrator",
-  "Photoshop",
-  "InDesign",
-  "Figma",
-  "After Effects",
-  "Lightroom",
-];
+function SectionTitle({ number, label, title, text }: { number: string; label: string; title: string; text?: string }) {
+  const { t } = useLanguage();
+  return <div className="mb-9 md:mb-12">
+    <p className="portfolio-label mb-5"><span className="mr-3 text-primary">{number}</span>{t(label)}</p>
+    <h2 className="portfolio-section-title">{t(title)}</h2>
+    {text && <p className="mt-5 max-w-2xl text-base text-ink-light leading-relaxed">{t(text)}</p>}
+  </div>;
+}
 
 export default function Index() {
-  return (
-    <Layout>
-      {/* Hero — minimal, text-driven, no buttons */}
-      <section className="min-h-dvh flex flex-col justify-end pt-32 md:pt-40 pb-12 md:pb-20 px-6 md:px-12 lg:px-20">
-        <div className="container-editorial w-full">
-          <ScrollReveal>
-            <p className="text-[10px] md:text-xs uppercase tracking-[0.3em] text-ink-muted mb-auto">
-              Portfolio
-            </p>
-          </ScrollReveal>
+  const { t } = useLanguage();
+  const { slug } = useParams<{ slug: string }>();
+  const location = useLocation();
+  const navigate = useNavigate();
+  const [filter, setFilter] = useState<ProjectFilter>("All");
+  const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
+  const copyTimer = useRef<ReturnType<typeof setTimeout>>();
+  const overlayOrigin = useRef(location.pathname);
+  const selected = portfolioProjects.find(project => project.slug === slug);
+  const shown = filterProjects(filter);
+  useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
+  useEffect(() => {
+    if (location.pathname === "/work") document.getElementById("projects")?.scrollIntoView();
+    if (location.hash) requestAnimationFrame(() => document.getElementById(location.hash.slice(1))?.scrollIntoView());
+  }, [location.pathname, location.hash]);
+  const copyEmail = async () => {
+    try { await navigator.clipboard.writeText(EMAIL); setCopyState("copied"); }
+    catch { setCopyState("error"); }
+    if (copyTimer.current) clearTimeout(copyTimer.current);
+    copyTimer.current = setTimeout(() => setCopyState("idle"), 4000);
+  };
+  const closeProject = () => navigate(overlayOrigin.current.startsWith("/work/") ? "/#projects" : overlayOrigin.current, { replace: true });
+  const rememberOrigin = () => { overlayOrigin.current = location.pathname + location.hash; };
 
-          <div className="mt-20 md:mt-32 lg:mt-40">
-            <MaskReveal delay={120}>
-              <span className="block font-serif text-[8vw] md:text-[5vw] lg:text-[4vw] leading-[1.05] tracking-[-0.02em] text-ink">
-                Bernardo Orozco
-              </span>
-            </MaskReveal>
-
-            <div className="mt-1 md:mt-2">
-              <MaskReveal delay={260}>
-                <span className="block font-serif italic text-[14vw] md:text-[9vw] lg:text-[7vw] leading-[0.92] tracking-[-0.04em] text-ink">
-                  Graphic Design
-                </span>
-              </MaskReveal>
+  return <div className="min-h-dvh bg-background text-foreground">
+    <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-background focus:p-3">{t("Skip to main content")}</a>
+    <PortfolioHeader />
+    <main id="top">
+      <section className="portfolio-wrap pb-14 pt-32 md:pb-16 md:pt-40">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <p className="portfolio-label text-primary">{t("Senior Brand & Visual Designer")}</p>
+          <p className="portfolio-label">{t("Guadalajara, Mexico · Remote")}</p>
+        </div>
+        <h1 className="mt-7 text-[64px] leading-[0.95] sm:text-[88px] md:text-[112px] lg:text-[140px] xl:text-[158px]">Bernardo <span className="italic text-primary">Orozco.</span></h1>
+        <div className="mt-8 flex flex-col justify-between gap-8 md:mt-10 md:flex-row md:items-end">
+          <p className="max-w-xl font-serif text-[28px] leading-[1.2] md:text-[34px]">{t("Brand identity, visual systems and art direction")}</p>
+          <div className="flex flex-col gap-5 md:items-end">
+            <p className="flex items-center gap-2 text-xs text-muted-foreground"><span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />{t("Available for new projects")}</p>
+            <div className="flex flex-wrap gap-3">
+              <Button asChild className="h-11 rounded-none px-5"><a href="#projects">{t("View projects")}<ArrowDown size={16} /></a></Button>
+              <Button asChild variant="ghost" className="h-11 rounded-none px-5"><a href="#contact">{t("Contact me")}<ArrowUpRight size={16} /></a></Button>
             </div>
-
-            <ScrollReveal delay={400}>
-              <p className="mt-10 md:mt-14 font-serif text-xl md:text-2xl lg:text-3xl leading-[1.3] text-ink max-w-2xl">
-                Visual identity, editorial and packaging with order, intention and detail.
-              </p>
-            </ScrollReveal>
           </div>
         </div>
       </section>
 
-      {/* Projects — large vertical list, not a grid */}
-      <section className="px-6 md:px-12 lg:px-20 pb-20 md:pb-32">
-        <div className="container-editorial">
-          <ScrollReveal>
-            <p className="eyebrow mb-16 md:mb-24">Projects</p>
-          </ScrollReveal>
-
-          <div className="space-y-20 md:space-y-32">
-            {projects.map((item, index) => (
-              <ScrollReveal key={item.slug} delay={0}>
-                <Link to={`/work/${item.slug}`} className="group block">
-                  <div className="grid grid-cols-1 md:grid-cols-12 gap-6 md:gap-10 items-center">
-                    {/* Image — large, takes most of the width */}
-                    <div className={`md:col-span-8 ${index % 2 === 1 ? "md:order-2" : ""}`}>
-                      <div className="bg-cream-darker aspect-[16/10] overflow-hidden">
-                        <img
-                          src={item.image}
-                          alt={`${item.title} — project`}
-                          loading="lazy"
-                          className="w-full h-full object-cover transition-transform duration-[1200ms] ease-editorial group-hover:scale-[1.04]"
-                        />
-                      </div>
-                    </div>
-
-                    {/* Text — minimal, offset */}
-                    <div className={`md:col-span-4 ${index % 2 === 1 ? "md:order-1" : ""}`}>
-                      <span className="font-serif text-4xl md:text-5xl text-ink-muted/40">
-                        {item.number}
-                      </span>
-                      <h3 className="mt-4 font-serif text-2xl md:text-3xl text-ink group-hover:opacity-60 transition-opacity duration-300">
-                        {item.title}
-                      </h3>
-                      <p className="mt-2 text-[10px] uppercase tracking-[0.2em] text-ink-muted">
-                        {item.category}
-                      </p>
-                    </div>
-                  </div>
-                </Link>
-              </ScrollReveal>
-            ))}
-          </div>
-
-          <ScrollReveal delay={200}>
-            <Link to="/work" className="arrow-link mt-20 md:mt-32 inline-flex text-ink">
-              View all projects
-              <ArrowUpRight size={16} strokeWidth={1.5} />
-            </Link>
-          </ScrollReveal>
-        </div>
-      </section>
-
-      {/* Services / Process — "From a scattered idea..." */}
-      <section className="px-6 md:px-12 lg:px-20 py-20 md:py-32">
-        <div className="container-editorial">
-          <ScrollReveal>
-            <p className="eyebrow mb-8">Services</p>
-            <h2 className="text-ink font-serif italic text-[8vw] md:text-[5vw] lg:text-[4vw] leading-[0.95] tracking-[-0.03em] max-w-4xl">
-              From a scattered idea to something clear, coherent and impactful.
-            </h2>
-          </ScrollReveal>
-
-          <div className="mt-16 md:mt-24 grid grid-cols-1 md:grid-cols-3 gap-x-8 gap-y-12">
-            {services.map((item, index) => (
-              <ScrollReveal key={item.title} delay={index * 100}>
-                <div>
-                  <span className="font-serif text-sm text-ink-muted">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  <h3 className="mt-4 font-serif text-xl md:text-2xl text-ink">{item.title}</h3>
-                  <p className="mt-3 text-sm md:text-base text-ink-light leading-relaxed">{item.text}</p>
-                </div>
-              </ScrollReveal>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* About teaser — narrative text, no image */}
-      <section className="px-6 md:px-12 lg:px-20 py-20 md:py-32">
-        <div className="container-editorial">
-          <ScrollReveal>
-            <p className="eyebrow mb-8">About</p>
-            <h2 className="font-serif text-ink text-[8vw] md:text-[5vw] lg:text-[4vw] leading-[0.95] tracking-[-0.03em] max-w-3xl">
-              Meet Bernardo.
-            </h2>
-          </ScrollReveal>
-
-          <ScrollReveal delay={100}>
-            <div className="mt-12 md:mt-16 grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-10">
-              <div className="md:col-span-7 md:col-start-6">
-                <p className="text-lg md:text-xl text-ink-light leading-relaxed">
-                  I see my work as a way of bringing light and order. I'm passionate about taking an idea that seems scattered and transforming it into something clear, coherent and visually impactful.
-                </p>
-                <p className="mt-6 text-lg md:text-xl text-ink-light leading-relaxed">
-                  For me, design isn't just about making something "look good" — it's about making sure every typeface, every color and every space has a purpose and helps communicate better.
-                </p>
-                <p className="mt-8 text-sm text-ink-muted">
-                  Brand identity · Visual systems · Packaging · Digital · Marketing
-                </p>
-                <Link to="/about" className="arrow-link mt-8 inline-flex text-ink">
-                  More about me
-                  <ArrowUpRight size={16} strokeWidth={1.5} />
-                </Link>
-              </div>
+      <section id="projects" className="portfolio-section pt-6 md:pt-8">
+        <div className="portfolio-wrap">
+          <div className="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
+            <div><p className="portfolio-label mb-4"><span className="mr-3 text-primary">01</span>{t("Selected projects")}</p><h2 className="portfolio-section-title">{t("Identity in context.")}</h2></div>
+            <div role="group" aria-label={t("Project filters")} className="flex flex-wrap gap-1">
+              {filters.map(option => <Button key={option} variant="ghost" size="sm" aria-pressed={filter === option} onClick={() => setFilter(option)} className={`rounded-none px-3 text-xs ${filter === option ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "text-muted-foreground"}`}>{t(option)}</Button>)}
             </div>
-          </ScrollReveal>
+          </div>
+          {slug && !selected && <p role="status" className="mb-6 text-primary">{t("Project not found")}. {t("This project isn't available. Explore the current selection below.")}</p>}
+          <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-project-grid>
+            {shown.map(project => <ProjectCard key={project.slug} id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} description={project.services.slice(0, 2).map(service => t(service)).join(" · ")} image={project.image} imageFit="cover" showCaseStudyLink onOpen={rememberOrigin} className="[&>div:first-child]:mb-5 [&_.project-card-category]:mb-2 [&_.project-card-description]:mb-4 [&_.project-card-description]:text-sm" />)}
+          </div>
         </div>
       </section>
 
-      {/* Tools */}
-      <section className="px-6 md:px-12 lg:px-20 py-20 md:py-32">
-        <div className="container-editorial">
-          <ScrollReveal>
-            <p className="eyebrow mb-8">Tools</p>
-            <h2 className="font-serif italic text-ink text-[8vw] md:text-[5vw] lg:text-[4vw] leading-[0.95] tracking-[-0.03em]">
-              What I use day to day.
-            </h2>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <ul className="mt-12 md:mt-16 flex flex-wrap gap-x-6 md:gap-x-10 gap-y-3">
-              {tools.map((tool) => (
-                <li key={tool} className="font-serif text-3xl md:text-4xl lg:text-5xl text-ink-light">
-                  {tool}
-                </li>
-              ))}
-            </ul>
-          </ScrollReveal>
+      <section id="systems" className="portfolio-section bg-cream-dark">
+        <div className="portfolio-wrap">
+          <ScrollReveal><SectionTitle number="02" label="Systems" title="A brand is more than a logo." text="I build visual languages that stay coherent as they move between products, platforms and people." /></ScrollReveal>
+          <div className="grid gap-9 md:grid-cols-12 md:items-center">
+            <Link to="/work/sturio" onClick={rememberOrigin} className="group block md:col-span-7" aria-label={`${t("View Project")} — Sturio`}><img src={sturioDetail} alt={t("Corporate identity overview")} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.01]" /></Link>
+            <div className="space-y-7 md:col-span-4 md:col-start-9">{systemSteps.map((step, index) => <div key={step.title}><p className="portfolio-label mb-2 text-primary">{String(index + 1).padStart(2, "0")}</p><h3 className="text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div>
+          </div>
         </div>
       </section>
 
-      {/* Contact — minimal */}
-      <section className="px-6 md:px-12 lg:px-20 py-20 md:py-32">
-        <div className="container-editorial">
-          <ScrollReveal>
-            <p className="eyebrow mb-8">Let's talk</p>
-            <h2 className="font-serif italic text-ink text-[10vw] md:text-[7vw] lg:text-[5vw] leading-[0.92] tracking-[-0.04em]">
-              Have a project in mind?
-            </h2>
-          </ScrollReveal>
-          <ScrollReveal delay={100}>
-            <p className="mt-10 md:mt-14 text-lg md:text-xl text-ink-light max-w-xl leading-relaxed">
-              Tell me about your project. I respond by email or LinkedIn.
-            </p>
-          </ScrollReveal>
-          <ScrollReveal delay={180}>
-            <Link to="/contact" className="arrow-link mt-10 inline-flex text-ink text-lg">
-              Get in touch
-              <ArrowUpRight size={20} strokeWidth={1.5} />
-            </Link>
-          </ScrollReveal>
+      <section id="exploration" className="portfolio-section">
+        <div className="portfolio-wrap">
+          <ScrollReveal><SectionTitle number="03" label="Exploration" title="Room to experiment." text="Campaign concepts, graphic studies and small details that open up new directions." /></ScrollReveal>
+          <div className="grid gap-7 sm:grid-cols-3">{explorations.map(item => {
+            const project = portfolioProjects.find(project => project.slug === item.slug);
+            return project ? <Link key={item.slug} to={`/work/${item.slug}`} onClick={rememberOrigin} className="group block"><div className="aspect-square overflow-hidden bg-cream-dark"><img src={project.image} alt={t(item.label)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></div><div className="mt-4 flex items-baseline justify-between gap-2"><h3 className="text-xl">{t(item.label)}</h3><ArrowUpRight size={16} className="shrink-0 text-primary" /></div></Link> : null;
+          })}</div>
         </div>
       </section>
-    </Layout>
-  );
+
+      <section id="process" className="portfolio-section bg-cream-dark">
+        <div className="portfolio-wrap">
+          <ScrollReveal><SectionTitle number="04" label="Process" title="Clarity at every step." text="Listen, define, build, refine. A considered process with room for collaboration." /></ScrollReveal>
+          <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-4">{processSteps.map((step, index) => <div key={step.title}><span className="font-serif italic text-5xl text-primary/50">{String(index + 1).padStart(2, "0")}</span><h3 className="mt-5 text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div>
+        </div>
+      </section>
+
+      <section id="contact" className="portfolio-section">
+        <div className="portfolio-wrap">
+          <p className="portfolio-label mb-6"><span className="mr-3 text-primary">05</span>{t("Contact")}</p>
+          <h2 className="max-w-4xl text-5xl leading-[1.02] md:text-7xl lg:text-8xl">{t("Let's make something meaningful.")}</h2>
+          <p className="mt-7 max-w-xl text-base">{t("Have a project, a team or an idea in mind? I'd love to hear about it.")}</p>
+          <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+            <a href={`mailto:${EMAIL}`} className="break-all font-serif text-2xl text-primary md:text-4xl" aria-label={t("Send an email")}>{EMAIL}</a>
+            <Button variant="ghost" className="rounded-none gap-3" onClick={copyEmail}>{copyState === "copied" ? <Check size={16} /> : <Copy size={16} />}{t(copyState === "copied" ? "Email copied" : "Copy email")}</Button>
+          </div>
+          <p className="mt-3 min-h-6 text-sm text-muted-foreground" role="status">{copyState === "error" ? t("Couldn't copy. You can select the email or write to me directly.") : copyState === "copied" ? t("Email copied") : ""}</p>
+          <div className="mt-7 flex flex-wrap gap-7">{socials.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-ink-light hover:text-primary">{link.label}<ArrowUpRight size={16} /></a>)}<a href="/Bernardo_Orozco_Portfolio.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-ink-light hover:text-primary">{t("Download CV")}<ArrowUpRight size={16} /></a></div>
+        </div>
+      </section>
+    </main>
+    <footer className="bg-cream-dark py-7"><div className="portfolio-wrap flex flex-col justify-between gap-4 sm:flex-row sm:items-center"><p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Bernardo Orozco {t("— All rights reserved.")}</p><a href="#top" className="inline-flex items-center gap-2 text-xs text-ink-light">{t("Back to top")}<ArrowUp size={14} /></a></div></footer>
+    <CaseStudyOverlay project={selected} onClose={closeProject} />
+  </div>;
 }
