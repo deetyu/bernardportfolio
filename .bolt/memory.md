@@ -2,34 +2,40 @@
 
 ## Product intent & audience
 
-- User maintains an existing personal portfolio site for a senior brand designer.
-- Audience: potential clients/collaborators; currently positioned as "senior brand designer professional" in English.
-- User admires the luudsgn (Lucía Antúnez) portfolio and is considering moving toward a warmer, more authorial, narrative style.
+- Personal portfolio site for a senior brand designer.
+- Audience: potential clients/collaborators.
+- Site is bilingual (English/Spanish) with an EN/ES language switcher already in place.
+- User admires luudsgn (Lucía Antúnez) portfolio; considering a warmer, more authorial, narrative style.
 
 ## Brand personality & voice
 
-- Current voice: professional, English, editorial.
-- Aspirational reference (luudsgn): personal, warm, Spanish, narrative copy ("De una idea desordenada a algo clara…").
-- Open decision: full language/tone shift to Spanish + authorial, or keep English and adopt only select visual elements.
+- Current voice: professional, editorial.
+- Aspirational reference (luudsgn): personal, warm, narrative copy.
+- Both English and Spanish content are supported; language is selected per visitor (detection + manual switch).
 
 ## Visual design & UX direction
 
-- Existing portfolio already shares editorial aesthetic: serif typography, cream background, scroll reveals.
+- Existing portfolio has editorial aesthetic: serif typography, cream background, scroll reveals.
 - Reference style highlights to potentially adopt:
   - Large italic serif typography as protagonist.
   - Narrative single-page home structure: hero → projects → collaborations/services → about → contact.
   - "Colaboraciones" and "Herramientas" sections showing process.
-  - Image gallery with captions ("1 imagen dice más que 1000 palabras").
-  - Highly editorial project detail pages with images and per-section explanatory text.
-- Project detail pages likely already exist; home is candidate for restructuring.
+  - Image gallery with captions.
+  - Editorial project detail pages with images and per-section explanatory text.
+- Language switcher UI must not be visually changed.
 
 ## Decisions, constraints & rationale
 
-- Tradeoff identified: switching English→Spanish and professional→personal tone repositions portfolio from "senior professional" to "warm/authorial."
-- No decision yet on scope of transformation; awaiting user confirmation.
+- Language initialization logic implemented:
+  - First visit: read `navigator.language`; if starts with "es" → Spanish, otherwise English.
+  - Manual switch via EN/ES toggle: saves choice to `localStorage`, takes priority over auto-detection on subsequent visits.
+  - Detection or storage failure → fallback to English.
+  - `html` `lang` attribute updated to active language.
+  - Auto-detected language is NOT persisted; only manual switch choices are saved.
+- Project uses Bun as test runner (not always available in dev environment; build passes).
 
 ## Open questions & assumptions
 
-- Language: adopt Spanish fully or keep English?
-- Scope: full restyle to luudsgn narrative structure, or incremental visual borrowings (italic serif, collaborations/tools sections)?
+- Tone shift: full authorial/narrative restyle, or incremental visual borrowings from luudsgn?
+- Scope: full home restructuring into single-page narrative flow, or selective section additions?
 - Assumption: user is open to restructuring the home into a single-page narrative flow.

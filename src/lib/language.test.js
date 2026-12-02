@@ -1,16 +1,26 @@
 import { test, expect } from "bun:test";
-import { resolveLanguage, translate } from "./language";
+import { resolveLanguage, detectLanguage, translate } from "./language";
 import { spanish } from "../data/translations";
 import { portfolioSpanish } from "../data/portfolioCopy";
 import { projects } from "../data/projects";
 import { caseStudies } from "../data/caseStudies";
 
 // Language selection is a preference, not a content/URL change.
-test("the requested Spanish/English preference survives serialization", () => {
-  expect(resolveLanguage("en")).toBe("en");
-  expect(resolveLanguage("es")).toBe("es");
-  expect(resolveLanguage(null)).toBe("es");
-  expect(resolveLanguage("fr")).toBe("es");
+test("a saved choice wins over browser detection; otherwise detection applies with English fallback", () => {
+  expect(resolveLanguage("en", "es")).toBe("en");
+  expect(resolveLanguage("es", "en")).toBe("es");
+  expect(resolveLanguage(null, "es")).toBe("es");
+  expect(resolveLanguage(null, "en")).toBe("en");
+  expect(resolveLanguage("fr", "en")).toBe("en");
+});
+test("detection maps navigator.language to Spanish only when it starts with es", () => {
+  expect(detectLanguage("es")).toBe("es");
+  expect(detectLanguage("es-MX")).toBe("es");
+  expect(detectLanguage("es-419")).toBe("es");
+  expect(detectLanguage("en")).toBe("en");
+  expect(detectLanguage("en-US")).toBe("en");
+  expect(detectLanguage("fr")).toBe("en");
+  expect(detectLanguage(undefined)).toBe("en");
 });
 test("English is returned unchanged and Spanish looks up normalized source strings", () => {
   const source = Object.keys(portfolioSpanish).find(key => portfolioSpanish[key] !== key);
