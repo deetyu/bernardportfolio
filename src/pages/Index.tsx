@@ -133,7 +133,7 @@ export default function Index() {
             </div>
           </ScrollReveal>
           <p className="mt-3 min-h-6 text-sm text-muted-foreground" role="status" aria-live="polite">{copyState === "error" ? t("Couldn't copy. You can select the email or write to me directly.") : copyState === "copied" ? t("Email copied") : ""}</p>
-          <div className="mt-7 flex flex-wrap gap-7">{socials.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-ink-light hover:text-primary">{link.label}<ArrowUpRight size={16} /></a>)}<a href="/Bernardo_Orozco_Portfolio.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-ink-light hover:text-primary">{t("Download CV")}<ArrowUpRight size={16} /></a></div>
+          <div className="mt-7 flex flex-wrap gap-7">{socials.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-ink-light hover:text-primary">{link.label}<ArrowUpRight size={16} /></a>)}<a href="/Bernardo_Orozco_Senior_Brand_Visual_Designer_CV.pdf" download="Bernardo_Orozco_Senior_Brand_Visual_Designer_CV.pdf" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm text-primary-foreground transition-all duration-300 hover:bg-primary/85 hover:-translate-y-0.5">{t("Download CV")}<ArrowUpRight size={16} /></a></div>
         </div>
       </section>
     </main>

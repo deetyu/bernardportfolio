@@ -171,7 +171,7 @@ export default function About() {
                   <ArrowRight size={16} strokeWidth={1.5} />
                 </Link>
                 <a
-                  href="/Bernardo_Orozco_Portfolio.pdf"
+                  href="/Bernardo_Orozco_Senior_Brand_Visual_Designer_CV.pdf"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2 px-8 py-4 border border-divider text-ink text-sm font-semibold hover:border-ink transition-colors duration-200"
