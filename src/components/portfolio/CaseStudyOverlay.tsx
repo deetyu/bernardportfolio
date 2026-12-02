@@ -18,7 +18,7 @@ export function CaseStudyOverlay({ project, onClose }: { project?: PortfolioProj
   return <Dialog.Root open={Boolean(project)} onOpenChange={open => { if (!open) onClose(); }}>
     <Dialog.Portal>
       <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in duration-200" />
-      <Dialog.Content aria-describedby="case-overview" onCloseAutoFocus={event => { event.preventDefault(); document.querySelector<HTMLAnchorElement>(`#project-${project?.slug}`)?.focus(); }} className="portfolio-dialog fixed inset-x-0 bottom-0 top-0 z-50 flex flex-col bg-background focus:outline-none md:inset-x-6 md:bottom-6 md:top-6 lg:inset-x-12">
+      <Dialog.Content aria-describedby="case-overview" onCloseAutoFocus={event => { event.preventDefault(); document.querySelector<HTMLAnchorElement>(`#project-${project?.slug}`)?.focus(); }} className="portfolio-dialog fixed inset-x-0 bottom-0 top-0 z-50 flex flex-col bg-background focus:outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-8 data-[state=open]:duration-500 md:inset-x-6 md:bottom-6 md:top-6 lg:inset-x-12">
         <div className="flex shrink-0 items-center justify-between gap-3 px-6 py-4 md:px-10">
           <span className="portfolio-label">{t("Read case study →").replace(" →", "")}</span>
           <div className="flex items-center gap-4"><LanguageSwitch /><Dialog.Close asChild><Button variant="ghost" size="icon" className="rounded-none" aria-label={t("Close project")} title={t("Close project")}><X size={22} /></Button></Dialog.Close></div>

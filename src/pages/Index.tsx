@@ -51,20 +51,20 @@ export default function Index() {
     <main id="top">
       <section className="hero-surface flex min-h-svh flex-col pt-24" data-hero>
         <div className="portfolio-wrap flex flex-1 flex-col items-center justify-center py-10 text-center md:py-12">
-          <p className="mb-7 text-[10px] font-medium uppercase tracking-[0.25em] text-ink-light md:mb-8 md:text-xs">{t(heroCopy.label)}</p>
+          <p className="hero-fade mb-7 text-[10px] font-medium uppercase tracking-[0.25em] text-ink-light md:mb-8 md:text-xs">{t(heroCopy.label)}</p>
           <h1 className="hero-name text-ink">
             <span className="block overflow-hidden"><span className="hero-name-line block">Bernardo</span></span>
             <span className="block overflow-hidden"><span className="hero-name-line hero-name-line-second block">Orozco<span className="text-primary">.</span></span></span>
           </h1>
-          <p className="mt-7 max-w-xl text-base leading-relaxed text-ink-light md:mt-8 md:text-lg">{t(heroCopy.subtitle)}</p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3 md:mt-8">
+          <p className="hero-fade mt-7 max-w-xl text-base leading-relaxed text-ink-light md:mt-8 md:text-lg" style={{ animationDelay: "300ms" }}>{t(heroCopy.subtitle)}</p>
+          <div className="hero-fade mt-7 flex flex-wrap justify-center gap-3 md:mt-8" style={{ animationDelay: "440ms" }}>
             <Button asChild variant="ink" className="h-12 min-w-36 px-6"><a href="#projects">{t("View projects")}</a></Button>
             <Button asChild variant="inkOutline" className="h-12 min-w-36 px-6"><a href="#contact">{t("Contact me")}</a></Button>
           </div>
         </div>
-        <div className="portfolio-wrap flex items-end justify-between gap-5 pb-7 pt-5 md:pb-9">
-          <p className="flex max-w-[220px] items-center gap-2 text-[9px] uppercase tracking-[0.12em] text-ink-light md:max-w-none md:text-[10px]"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />{t(heroCopy.available)}</p>
-          <a href="#projects" className="shrink-0 text-[9px] uppercase tracking-[0.12em] text-ink-light md:text-[10px]">{t(heroCopy.scroll)}</a>
+        <div className="hero-fade portfolio-wrap flex items-end justify-between gap-5 pb-7 pt-5 md:pb-9" style={{ animationDelay: "620ms" }}>
+          <p className="flex max-w-[220px] items-center gap-2 text-[9px] uppercase tracking-[0.12em] text-ink-light md:max-w-none md:text-[10px]"><span className="hero-dot h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />{t(heroCopy.available)}</p>
+          <a href="#projects" className="hero-scroll-cue shrink-0 text-[9px] uppercase tracking-[0.12em] text-ink-light md:text-[10px]">{t(heroCopy.scroll)}</a>
         </div>
       </section>
 
@@ -77,8 +77,8 @@ export default function Index() {
             </div>
           </div>
           {slug && !selected && <p role="status" className="mb-6 text-primary">{t("Project not found")}. {t("This project isn't available. Explore the current selection below.")}</p>}
-          <div className="grid grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-project-grid>
-            {shown.map(project => <ProjectCard key={project.slug} id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} description={project.services.slice(0, 2).map(service => t(service)).join(" · ")} image={project.image} imageFit="cover" showCaseStudyLink onOpen={rememberOrigin} className="[&>div:first-child]:mb-5 [&_.project-card-category]:mb-2 [&_.project-card-description]:mb-4 [&_.project-card-description]:text-sm" />)}
+          <div key={filter} className="grid animate-fade-in grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-project-grid>
+            {shown.map((project, index) => <ScrollReveal key={project.slug} delay={(index % 3) * 90}><ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} description={project.services.slice(0, 2).map(service => t(service)).join(" · ")} image={project.image} imageFit="cover" showCaseStudyLink onOpen={rememberOrigin} className="[&>div:first-child]:mb-5 [&_.project-card-category]:mb-2 [&_.project-card-description]:mb-4 [&_.project-card-description]:text-sm" /></ScrollReveal>)}
           </div>
         </div>
       </section>
@@ -119,14 +119,20 @@ export default function Index() {
 
       <section id="contact" className="portfolio-section bg-cream-dark">
         <div className="portfolio-wrap">
-          <p className="portfolio-label mb-6"><span className="mr-3 text-primary">05</span>{t("Contact")}</p>
-          <h2 className="max-w-4xl text-5xl leading-[1.02] md:text-7xl lg:text-8xl">{t("Let's make something meaningful.")}</h2>
-          <p className="mt-7 max-w-xl text-base">{t("Have a project, a team or an idea in mind? I'd love to hear about it.")}</p>
-          <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
+          <ScrollReveal>
+            <p className="portfolio-label mb-6"><span className="mr-3 text-primary">05</span>{t("Contact")}</p>
+            <h2 className="max-w-4xl text-5xl leading-[1.02] md:text-7xl lg:text-8xl">{t("Let's make something meaningful.")}</h2>
+          </ScrollReveal>
+          <ScrollReveal delay={120}>
+            <p className="mt-7 max-w-xl text-base">{t("Have a project, a team or an idea in mind? I'd love to hear about it.")}</p>
+          </ScrollReveal>
+          <ScrollReveal delay={200}>
+            <div className="mt-9 flex flex-col items-start gap-5 sm:flex-row sm:items-center sm:gap-8">
             <a href={`mailto:${EMAIL}`} className="break-all font-serif text-2xl text-primary md:text-4xl" aria-label={t("Send an email")}>{EMAIL}</a>
             <Button variant="ghost" className="rounded-none gap-3" onClick={copyEmail}>{copyState === "copied" ? <Check size={16} /> : <Copy size={16} />}{t(copyState === "copied" ? "Email copied" : "Copy email")}</Button>
-          </div>
-          <p className="mt-3 min-h-6 text-sm text-muted-foreground" role="status">{copyState === "error" ? t("Couldn't copy. You can select the email or write to me directly.") : copyState === "copied" ? t("Email copied") : ""}</p>
+            </div>
+          </ScrollReveal>
+          <p className="mt-3 min-h-6 text-sm text-muted-foreground" role="status" aria-live="polite">{copyState === "error" ? t("Couldn't copy. You can select the email or write to me directly.") : copyState === "copied" ? t("Email copied") : ""}</p>
           <div className="mt-7 flex flex-wrap gap-7">{socials.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-ink-light hover:text-primary">{link.label}<ArrowUpRight size={16} /></a>)}<a href="/Bernardo_Orozco_Portfolio.pdf" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-ink-light hover:text-primary">{t("Download CV")}<ArrowUpRight size={16} /></a></div>
         </div>
       </section>

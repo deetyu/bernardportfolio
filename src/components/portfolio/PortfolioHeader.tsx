@@ -25,8 +25,9 @@ export function PortfolioHeader() {
     <div className="portfolio-wrap flex h-20 items-center justify-between gap-4">
       <a href="#top" aria-label="Bernardo Orozco" className="font-serif text-3xl italic text-primary">BO.</a>
       <nav aria-label={t("Main navigation")} className="hidden items-center gap-5 xl:gap-7 lg:flex">
-        {navigation.map((item, index) => <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? "location" : undefined} className={`flex items-center gap-2 text-xs transition-colors hover:text-primary ${active === item.id ? "text-primary" : "text-ink-light"}`}>
+        {navigation.map((item, index) => <a key={item.id} href={`#${item.id}`} aria-current={active === item.id ? "location" : undefined} className={`group relative flex items-center gap-2 text-xs transition-colors hover:text-primary ${active === item.id ? "text-primary" : "text-ink-light"}`}>
           <span className="text-[10px] text-muted-foreground">{String(index).padStart(2, "0")}</span>{t(item.label)}
+          <span className={`absolute -bottom-1 left-0 h-px w-full origin-left bg-primary transition-transform duration-300 ${active === item.id ? "scale-x-100" : "scale-x-0 group-hover:scale-x-100"}`} aria-hidden="true" />
         </a>)}
       </nav>
       <div className="flex items-center gap-2 md:gap-4">
