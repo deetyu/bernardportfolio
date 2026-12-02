@@ -11,38 +11,35 @@ import sturioMarketing from "@/assets/projects/sturio-infographic.jpg";
 import consumer from "@/assets/projects/salsa-packaging.jpg";
 import amigurumi from "@/assets/projects/amigurumi-hero.jpg";
 import marks from "@/assets/projects/marks-hero.jpg";
+import { matchesFilter, nextSlug, projectFilterMembership, type ProjectFilter } from "./portfolioRules";
+export { filters, navigation, EMAIL, type ProjectFilter } from "./portfolioRules";
 
-export const filters = ["All", "Identity", "Packaging", "Digital", "Campaigns"] as const;
-export type ProjectFilter = typeof filters[number];
-export const navigation = [{ id: "projects", label: "Projects" }, { id: "systems", label: "Systems" }, { id: "exploration", label: "Exploration" }, { id: "process", label: "Process" }, { id: "contact", label: "Contact" }];
-export const EMAIL = "boboteme@gmail.com";
 export const socials = [{ label: "Behance", href: "https://www.behance.net/btm20/" }, { label: "LinkedIn", href: "https://www.linkedin.com/in/bernardo-orozco/" }];
 
-const visuals: Record<string, { image: string; filters: ProjectFilter[]; family?: string }> = {
-  "arya-cosmetics": { image: arya, filters: ["Identity", "Packaging", "Digital"], family: "arya-cosmetics" },
-  sturio: { image: sturio, filters: ["Identity", "Digital"], family: "sturio" },
-  "ex-hacienda-de-cedros": { image: hacienda, filters: ["Identity"], family: "ex-hacienda-de-cedros" },
-  girasolia: { image: flowers, filters: ["Identity", "Campaigns"], family: "girasolia" },
-  "flowers-campaign": { image: flowers, filters: ["Campaigns", "Digital"], family: "girasolia" },
-  "arya-digital": { image: aryaDigital, filters: ["Digital"], family: "arya-cosmetics" },
-  "sturio-marketing": { image: sturioMarketing, filters: ["Digital", "Campaigns"], family: "sturio" },
-  "consumer-product": { image: consumer, filters: ["Packaging"], family: "consumer-product" },
-  "craft-studio": { image: amigurumi, filters: ["Identity", "Packaging"] },
-  "selected-marks": { image: marks, filters: ["Identity"] },
+const visuals: Record<string, { image: string; family?: string }> = {
+  "arya-cosmetics": { image: arya, family: "arya-cosmetics" },
+  sturio: { image: sturio, family: "sturio" },
+  "ex-hacienda-de-cedros": { image: hacienda, family: "ex-hacienda-de-cedros" },
+  girasolia: { image: flowers, family: "girasolia" },
+  "flowers-campaign": { image: flowers, family: "girasolia" },
+  "arya-digital": { image: aryaDigital, family: "arya-cosmetics" },
+  "sturio-marketing": { image: sturioMarketing, family: "sturio" },
+  "consumer-product": { image: consumer, family: "consumer-product" },
+  "craft-studio": { image: amigurumi },
+  "selected-marks": { image: marks },
 };
 const order = ["arya-cosmetics", "sturio", "ex-hacienda-de-cedros", "girasolia", "flowers-campaign", "arya-digital", "sturio-marketing", "consumer-product", "craft-studio", "selected-marks"];
 export const portfolioProjects = order.flatMap(slug => {
   const project = projects.find(project => project.slug === slug);
   const visual = visuals[slug];
-  return project && visual ? [{ ...project, ...visual, caseStudy: caseStudies[slug] }] : [];
+  return project && visual ? [{ ...project, ...visual, filters: projectFilterMembership[slug] ?? [], caseStudy: caseStudies[slug] }] : [];
 });
 export type PortfolioProject = typeof portfolioProjects[number];
 export function filterProjects(filter: ProjectFilter) {
-  return filter === "All" ? portfolioProjects : portfolioProjects.filter(project => project.filters.includes(filter));
+  return portfolioProjects.filter(project => matchesFilter(project.slug, filter));
 }
 export function nextProjectSlug(slug: string) {
-  const index = portfolioProjects.findIndex(project => project.slug === slug);
-  return portfolioProjects[(index + 1) % portfolioProjects.length]?.slug ?? portfolioProjects[0]?.slug;
+  return nextSlug(portfolioProjects.map(project => project.slug), slug);
 }
 
 // Keep original references intact. Overlay applications only show documented images;
@@ -72,3 +69,14 @@ export const processSteps = [
   { title: "Refine & deliver", text: "Resolve the details. Prepare the files and guidelines for consistent execution." },
 ];
 export const explorations = [{ slug: "flowers-campaign", label: "Campaign exploration" }, { slug: "selected-marks", label: "Logo refinement" }, { slug: "craft-studio", label: "Handmade, thoughtfully presented" }];
+export const heroCopy = {
+  label: "Portfolio · Brand identity",
+  subtitle: "Brand identity, visual systems and art direction, with strategy and detail.",
+  available: "Available for new projects",
+  scroll: "Scroll ↓",
+};
+export const aboutCopy = {
+  title: "Design with intention.",
+  intro: "I'm Bernardo Orozco, a senior brand and visual designer with 8+ years of experience building identities, visual systems and packaging.",
+  body: "I connect strategy with execution, taking brands from a clear idea to consistent applications across packaging, digital and campaigns.",
+};

@@ -1,6 +1,7 @@
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ProjectPlaceholder } from "@/components/project/ProjectPlaceholder";
 import { projectImage } from "@/data/projectImages";
+import { useLanguage } from "@/components/portfolio/LanguageProvider";
 
 export type ProjectSectionItem = {
   image?: string;
@@ -41,6 +42,7 @@ const groupLabel: Record<string, string> = {
 };
 
 function Figure({ image, label, caption, ratio = "landscape", alt }: ProjectSectionItem & { alt: string }) {
+  const { t } = useLanguage();
   const imageUrl = image ? projectImage(image) : undefined;
   const frameClassName = ratioClass[ratio] ?? ratioClass.landscape;
 
@@ -55,8 +57,8 @@ function Figure({ image, label, caption, ratio = "landscape", alt }: ProjectSect
       )}
       {(label || caption) && (
         <figcaption className="cs-caption">
-          {label && <span className="cs-label">{label}</span>}
-          {caption && <span className="text-sm text-ink-muted">{caption}</span>}
+          {label && <span className="cs-label">{t(label)}</span>}
+          {caption && <span className="text-sm text-ink-muted">{t(caption)}</span>}
         </figcaption>
       )}
     </figure>
@@ -64,32 +66,34 @@ function Figure({ image, label, caption, ratio = "landscape", alt }: ProjectSect
 }
 
 function SectionText({ section, index }: { section: ProjectSection; index: number }) {
+  const { t } = useLanguage();
   return (
     <div>
       <p className="cs-label mb-2">
         {String(index + 1).padStart(2, "0")}
-        {section.kicker && <span className="text-ink-muted"> — {section.kicker}</span>}
+        {section.kicker && <span className="text-ink-muted"> — {t(section.kicker)}</span>}
       </p>
-      <h3 className="cs-heading">{section.title}</h3>
-      {section.description && <p className="cs-body mt-3">{section.description}</p>}
+      <h3 className="cs-heading">{t(section.title)}</h3>
+      {section.description && <p className="cs-body mt-3">{t(section.description)}</p>}
     </div>
   );
 }
 
 export function ProjectSections({ sections, projectTitle }: { sections: ProjectSection[]; projectTitle: string }) {
+  const { t } = useLanguage();
   return (
     <>
       {sections.map((section, i) => {
         const layout = section.layout === "single" ? "feature" : section.layout ?? "two";
         const showGroup = section.group && section.group !== sections[i - 1]?.group;
-        const alt = (item: ProjectSectionItem) => `${projectTitle} — ${item.label ?? section.title}`;
+        const alt = (item: ProjectSectionItem) => `${t(projectTitle)} — ${t(item.label ?? section.title)}`;
         const reverse = i % 2 === 1;
 
         return (
           <section key={`${section.title}-${i}`} className="cs-section">
             <div className="cs-container">
               {showGroup && (
-                <p className="cs-group">{section.group ? groupLabel[section.group] : ""}</p>
+                <p className="cs-group">{section.group ? t(groupLabel[section.group]) : ""}</p>
               )}
 
               {layout === "split" ? (
@@ -113,7 +117,7 @@ export function ProjectSections({ sections, projectTitle }: { sections: ProjectS
                         <SectionText section={{ ...section, description: undefined }} index={i} />
                       </div>
                       {section.description && (
-                        <p className="cs-body md:col-span-6 md:col-start-7 md:pt-6">{section.description}</p>
+                        <p className="cs-body md:col-span-6 md:col-start-7 md:pt-6">{t(section.description)}</p>
                       )}
                     </div>
                   </ScrollReveal>
@@ -132,7 +136,7 @@ export function ProjectSections({ sections, projectTitle }: { sections: ProjectS
               )}
 
               {section.footnote && (
-                <p className="mt-6 max-w-2xl font-serif text-lg italic text-ink md:text-xl">{section.footnote}</p>
+                <p className="mt-6 max-w-2xl font-serif text-lg italic text-ink md:text-xl">{t(section.footnote)}</p>
               )}
             </div>
           </section>

@@ -1,14 +1,15 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useLocation, useNavigate, useParams } from "react-router-dom";
-import { ArrowUpRight, ArrowDown, ArrowUp, Check, Copy } from "lucide-react";
+import { ArrowUpRight, ArrowUp, Check, Copy } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { PortfolioHeader } from "@/components/portfolio/PortfolioHeader";
 import { CaseStudyOverlay } from "@/components/portfolio/CaseStudyOverlay";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
-import { EMAIL, explorations, filterProjects, filters, portfolioProjects, processSteps, socials, systemSteps, type ProjectFilter } from "@/data/portfolio";
+import { EMAIL, aboutCopy, heroCopy, explorations, filterProjects, filters, portfolioProjects, processSteps, socials, systemSteps, type ProjectFilter } from "@/data/portfolio";
 import sturioDetail from "@/assets/projects/sturio-detail-1.jpg";
+import "@fontsource/barlow-condensed/800.css";
 
 function SectionTitle({ number, label, title, text }: { number: string; label: string; title: string; text?: string }) {
   const { t } = useLanguage();
@@ -48,21 +49,22 @@ export default function Index() {
     <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-background focus:p-3">{t("Skip to main content")}</a>
     <PortfolioHeader />
     <main id="top">
-      <section className="portfolio-wrap pb-14 pt-32 md:pb-16 md:pt-40">
-        <div className="flex flex-wrap items-center justify-between gap-3">
-          <p className="portfolio-label text-primary">{t("Senior Brand & Visual Designer")}</p>
-          <p className="portfolio-label">{t("Guadalajara, Mexico · Remote")}</p>
-        </div>
-        <h1 className="mt-7 text-[64px] leading-[0.95] sm:text-[88px] md:text-[112px] lg:text-[140px] xl:text-[158px]">Bernardo <span className="italic text-primary">Orozco.</span></h1>
-        <div className="mt-8 flex flex-col justify-between gap-8 md:mt-10 md:flex-row md:items-end">
-          <p className="max-w-xl font-serif text-[28px] leading-[1.2] md:text-[34px]">{t("Brand identity, visual systems and art direction")}</p>
-          <div className="flex flex-col gap-5 md:items-end">
-            <p className="flex items-center gap-2 text-xs text-muted-foreground"><span className="h-1.5 w-1.5 bg-primary" aria-hidden="true" />{t("Available for new projects")}</p>
-            <div className="flex flex-wrap gap-3">
-              <Button asChild className="h-11 rounded-none px-5"><a href="#projects">{t("View projects")}<ArrowDown size={16} /></a></Button>
-              <Button asChild variant="ghost" className="h-11 rounded-none px-5"><a href="#contact">{t("Contact me")}<ArrowUpRight size={16} /></a></Button>
-            </div>
+      <section className="hero-surface flex min-h-svh flex-col pt-24" data-hero>
+        <div className="portfolio-wrap flex flex-1 flex-col items-center justify-center py-10 text-center md:py-12">
+          <p className="mb-7 text-[10px] font-medium uppercase tracking-[0.25em] text-ink-light md:mb-8 md:text-xs">{t(heroCopy.label)}</p>
+          <h1 className="hero-name text-ink">
+            <span className="block overflow-hidden"><span className="hero-name-line block">Bernardo</span></span>
+            <span className="block overflow-hidden"><span className="hero-name-line hero-name-line-second block">Orozco<span className="text-primary">.</span></span></span>
+          </h1>
+          <p className="mt-7 max-w-xl text-base leading-relaxed text-ink-light md:mt-8 md:text-lg">{t(heroCopy.subtitle)}</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3 md:mt-8">
+            <Button asChild variant="ink" className="h-12 min-w-36 px-6"><a href="#projects">{t("View projects")}</a></Button>
+            <Button asChild variant="inkOutline" className="h-12 min-w-36 px-6"><a href="#contact">{t("Contact me")}</a></Button>
           </div>
+        </div>
+        <div className="portfolio-wrap flex items-end justify-between gap-5 pb-7 pt-5 md:pb-9">
+          <p className="flex max-w-[220px] items-center gap-2 text-[9px] uppercase tracking-[0.12em] text-ink-light md:max-w-none md:text-[10px]"><span className="h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />{t(heroCopy.available)}</p>
+          <a href="#projects" className="shrink-0 text-[9px] uppercase tracking-[0.12em] text-ink-light md:text-[10px]">{t(heroCopy.scroll)}</a>
         </div>
       </section>
 
@@ -93,7 +95,7 @@ export default function Index() {
 
       <section id="exploration" className="portfolio-section">
         <div className="portfolio-wrap">
-          <ScrollReveal><SectionTitle number="03" label="Exploration" title="Room to experiment." text="Campaign concepts, graphic studies and small details that open up new directions." /></ScrollReveal>
+          <ScrollReveal><SectionTitle number="+" label="Exploration" title="Room to experiment." text="Campaign concepts, graphic studies and small details that open up new directions." /></ScrollReveal>
           <div className="grid gap-7 sm:grid-cols-3">{explorations.map(item => {
             const project = portfolioProjects.find(project => project.slug === item.slug);
             return project ? <Link key={item.slug} to={`/work/${item.slug}`} onClick={rememberOrigin} className="group block"><div className="aspect-square overflow-hidden bg-cream-dark"><img src={project.image} alt={t(item.label)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></div><div className="mt-4 flex items-baseline justify-between gap-2"><h3 className="text-xl">{t(item.label)}</h3><ArrowUpRight size={16} className="shrink-0 text-primary" /></div></Link> : null;
@@ -103,12 +105,19 @@ export default function Index() {
 
       <section id="process" className="portfolio-section bg-cream-dark">
         <div className="portfolio-wrap">
-          <ScrollReveal><SectionTitle number="04" label="Process" title="Clarity at every step." text="Listen, define, build, refine. A considered process with room for collaboration." /></ScrollReveal>
+          <ScrollReveal><SectionTitle number="03" label="Process" title="Clarity at every step." text="Listen, define, build, refine. A considered process with room for collaboration." /></ScrollReveal>
           <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-4">{processSteps.map((step, index) => <div key={step.title}><span className="font-serif italic text-5xl text-primary/50">{String(index + 1).padStart(2, "0")}</span><h3 className="mt-5 text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div>
         </div>
       </section>
 
-      <section id="contact" className="portfolio-section">
+      <section id="about" className="portfolio-section">
+        <div className="portfolio-wrap grid gap-8 md:grid-cols-2 md:gap-16">
+          <div><SectionTitle number="04" label="About" title={aboutCopy.title} /><p className="portfolio-label text-primary">{t("Senior Brand & Visual Designer")}</p><p className="mt-3 text-sm text-muted-foreground">{t("Guadalajara, Mexico · Remote")}</p></div>
+          <div className="flex flex-col justify-center"><p className="font-serif text-2xl leading-relaxed md:text-3xl">{t(aboutCopy.intro)}</p><p className="mt-5 text-base leading-relaxed">{t(aboutCopy.body)}</p></div>
+        </div>
+      </section>
+
+      <section id="contact" className="portfolio-section bg-cream-dark">
         <div className="portfolio-wrap">
           <p className="portfolio-label mb-6"><span className="mr-3 text-primary">05</span>{t("Contact")}</p>
           <h2 className="max-w-4xl text-5xl leading-[1.02] md:text-7xl lg:text-8xl">{t("Let's make something meaningful.")}</h2>

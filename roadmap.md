@@ -45,3 +45,9 @@
 - [ ] Add Systems, Exploration, Process and Contact sections, including email copy and current social links.
 - [ ] Open case studies in accessible overlays with identity details, applications, honest results and next-project navigation; preserve shared project URLs.
 - [ ] Verify the complete experience and EN / ES switching on desktop and mobile.
+
+# Centered typographic hero
+
+- [ ] Apply a full-height white hero with a centered, two-line condensed bold name, navy punctuation, the requested subtitle and black/outline buttons.
+- [ ] Update the fixed navigation to Home, Projects, Systems, Process, About and Contact; add the About section without removing Exploration content.
+- [ ] Add the availability and scroll cues, subtle line-by-line entrance motion and verify mobile text framing.
