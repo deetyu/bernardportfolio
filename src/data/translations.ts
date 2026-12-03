@@ -11,6 +11,7 @@ export const spanish: Record<string, string> = {
   "Art Direction": "Dirección de arte",
   "Campaigns, social content and visual pieces built on the same brand system.": "Campañas, contenido para redes sociales y piezas visuales basadas en un mismo sistema de marca.",
   "Portfolio": "Portafolio",
+  "Skip intro": "Saltar intro",
   "Graphic Design": "Diseño gráfico",
   "Visual identity, editorial and packaging with order, intention and detail.": "Identidad visual, diseño editorial y empaque con orden, intención y detalle.",
   "Projects": "Proyectos",

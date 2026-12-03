@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
@@ -9,17 +9,19 @@ import Index from "./pages/Index";
 
 const queryClient = new QueryClient();
 const INTRO_STORAGE_KEY = "portfolio-intro-seen";
+const EXIT_MS = 700;
 
 function IntroExperience() {
   const { t } = useLanguage();
   const [isVisible, setIsVisible] = useState(true);
   const [isExiting, setIsExiting] = useState(false);
+  const timers = useRef<number[]>([]);
 
   useEffect(() => {
     let shouldShow = true;
     try {
-      shouldShow = localStorage.getItem(INTRO_STORAGE_KEY) !== "true";
-      if (shouldShow) localStorage.setItem(INTRO_STORAGE_KEY, "true");
+      shouldShow = sessionStorage.getItem(INTRO_STORAGE_KEY) !== "1";
+      if (shouldShow) sessionStorage.setItem(INTRO_STORAGE_KEY, "1");
     } catch {
       shouldShow = true;
     }
@@ -30,26 +32,34 @@ function IntroExperience() {
     }
 
     const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const exitTimer = window.setTimeout(() => setIsExiting(true), reducedMotion ? 250 : 1500);
-    const removeTimer = window.setTimeout(() => setIsVisible(false), reducedMotion ? 350 : 2200);
+    if (reducedMotion) {
+      timers.current.push(window.setTimeout(() => setIsVisible(false), 200));
+      return () => timers.current.forEach(window.clearTimeout);
+    }
 
-    return () => {
-      window.clearTimeout(exitTimer);
-      window.clearTimeout(removeTimer);
-    };
+    timers.current.push(window.setTimeout(() => setIsExiting(true), 1650));
+    timers.current.push(window.setTimeout(() => setIsVisible(false), 1650 + EXIT_MS));
+    return () => timers.current.forEach(window.clearTimeout);
   }, []);
+
+  const skip = () => {
+    timers.current.forEach(window.clearTimeout);
+    setIsExiting(true);
+    timers.current = [window.setTimeout(() => setIsVisible(false), EXIT_MS)];
+  };
 
   if (!isVisible) return null;
 
   return (
     <div className={`intro-screen${isExiting ? " is-exiting" : ""}`} role="status" aria-label={t("Portfolio")}>
       <div className="intro-content">
-        <span className="intro-kicker">{t("Portfolio")}</span>
-        <span className="intro-name">Bernardo Orozco<span className="text-primary">.</span></span>
+        <span className="intro-line" aria-hidden="true" />
+        <span className="intro-name-mask">
+          <span className="intro-name">Bernardo Orozco<span className="text-primary">.</span></span>
+        </span>
         <span className="intro-role">{t("Senior Brand & Visual Designer")}</span>
-        <span className="intro-rule" aria-hidden="true" />
-        <span className="intro-status">{t("Selected projects")}</span>
       </div>
+      <button type="button" className="intro-skip" onClick={skip}>{t("Skip intro")}</button>
     </div>
   );
 }

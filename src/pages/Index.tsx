@@ -7,6 +7,7 @@ import { ProjectCard } from "@/components/shared/ProjectCard";
 import { PortfolioHeader } from "@/components/portfolio/PortfolioHeader";
 import { CaseStudyOverlay } from "@/components/portfolio/CaseStudyOverlay";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
+import { useDividerReveal } from "@/hooks/useDividerReveal";
 import { EMAIL, aboutCopy, heroCopy, explorations, filterProjects, filters, portfolioProjects, processSteps, socials, systemSteps, type ProjectFilter } from "@/data/portfolio";
 import sturioDetail from "@/assets/projects/sturio-detail-1.jpg";
 
@@ -17,6 +18,11 @@ function SectionTitle({ number, label, title, text }: { number: string; label: s
     <h2 className="portfolio-section-title">{t(title)}</h2>
     {text && <p className="mt-5 max-w-2xl text-base text-ink-light leading-relaxed">{t(text)}</p>}
   </div>;
+}
+
+function Section({ id, className = "", children }: { id: string; className?: string; children: React.ReactNode }) {
+  const { ref, isDrawn } = useDividerReveal();
+  return <section id={id} ref={ref} className={`portfolio-section divider-draw${isDrawn ? " is-visible" : ""} ${className}`}>{children}</section>;
 }
 
 export default function Index() {
@@ -67,7 +73,7 @@ export default function Index() {
         </div>
       </section>
 
-      <section id="projects" className="portfolio-section pt-6 md:pt-8">
+      <Section id="projects" className="pt-6 md:pt-8">
         <div className="portfolio-wrap">
           <div className="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div><p className="portfolio-label mb-4"><span className="mr-3 text-primary">01</span>{t("Selected projects")}</p><h2 className="portfolio-section-title">{t("Identity in context.")}</h2></div>
@@ -80,9 +86,9 @@ export default function Index() {
             {shown.map((project, index) => <ScrollReveal key={project.slug} delay={(index % 3) * 90}><ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" onOpen={rememberOrigin} /></ScrollReveal>)}
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section id="systems" className="portfolio-section bg-cream-dark">
+      <Section id="systems" className="bg-cream-dark">
         <div className="portfolio-wrap">
           <ScrollReveal><SectionTitle number="02" label="Systems" title="A brand is more than a logo." text="I build visual languages that stay coherent as they move between products, platforms and people." /></ScrollReveal>
           <div className="grid gap-9 md:grid-cols-12 md:items-center">
@@ -90,9 +96,9 @@ export default function Index() {
             <div className="space-y-7 md:col-span-4 md:col-start-9">{systemSteps.map((step, index) => <div key={step.title}><p className="portfolio-label mb-2 text-primary">{String(index + 1).padStart(2, "0")}</p><h3 className="text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div>
           </div>
         </div>
-      </section>
+      </Section>
 
-      <section id="exploration" className="portfolio-section">
+      <Section id="exploration">
         <div className="portfolio-wrap">
           <ScrollReveal><SectionTitle number="+" label="Exploration" title="Room to experiment." text="Campaign concepts, graphic studies and small details that open up new directions." /></ScrollReveal>
           <div className="grid gap-7 sm:grid-cols-3">{explorations.map(item => {
@@ -100,23 +106,23 @@ export default function Index() {
             return project ? <Link key={item.slug} to={`/work/${item.slug}`} onClick={rememberOrigin} className="group block"><div className="aspect-square overflow-hidden bg-cream-dark"><img src={project.image} alt={t(item.label)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></div><div className="mt-4 flex items-baseline justify-between gap-2"><h3 className="text-xl">{t(item.label)}</h3><ArrowUpRight size={16} className="shrink-0 text-primary" /></div></Link> : null;
           })}</div>
         </div>
-      </section>
+      </Section>
 
-      <section id="process" className="portfolio-section bg-cream-dark">
+      <Section id="process" className="bg-cream-dark">
         <div className="portfolio-wrap">
           <ScrollReveal><SectionTitle number="03" label="Process" title="Clarity at every step." text="Listen, define, build, refine. A considered process with room for collaboration." /></ScrollReveal>
           <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-4">{processSteps.map((step, index) => <div key={step.title}><span className="font-serif italic text-5xl text-primary/50">{String(index + 1).padStart(2, "0")}</span><h3 className="mt-5 text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div>
         </div>
-      </section>
+      </Section>
 
-      <section id="about" className="portfolio-section">
+      <Section id="about">
         <div className="portfolio-wrap grid gap-8 md:grid-cols-2 md:gap-16">
           <div><SectionTitle number="04" label="About" title={aboutCopy.title} /><p className="portfolio-label text-primary">{t("Senior Brand & Visual Designer")}</p><p className="mt-3 text-sm text-muted-foreground">{t("Guadalajara, Mexico · Remote")}</p></div>
           <div className="flex flex-col justify-center"><p className="font-serif text-2xl leading-relaxed md:text-3xl">{t(aboutCopy.intro)}</p><p className="mt-5 text-base leading-relaxed">{t(aboutCopy.body)}</p></div>
         </div>
-      </section>
+      </Section>
 
-      <section id="contact" className="portfolio-section bg-cream-dark">
+      <Section id="contact" className="bg-cream-dark">
         <div className="portfolio-wrap">
           <ScrollReveal>
             <p className="portfolio-label mb-6"><span className="mr-3 text-primary">05</span>{t("Contact")}</p>
@@ -134,7 +140,7 @@ export default function Index() {
           <p className="mt-3 min-h-6 text-sm text-muted-foreground" role="status" aria-live="polite">{copyState === "error" ? t("Couldn't copy. You can select the email or write to me directly.") : copyState === "copied" ? t("Email copied") : ""}</p>
           <div className="mt-7 flex flex-wrap gap-7">{socials.map(link => <a key={link.label} href={link.href} target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-2 text-sm text-ink-light hover:text-primary">{link.label}<ArrowUpRight size={16} /></a>)}<a href="/Bernardo_Orozco_Senior_Brand_Visual_Designer_CV.pdf" download="Bernardo_Orozco_Senior_Brand_Visual_Designer_CV.pdf" className="inline-flex items-center gap-2 bg-primary px-5 py-3 text-sm text-primary-foreground transition-all duration-300 hover:bg-primary/85 hover:-translate-y-0.5">{t("Download CV")}<ArrowUpRight size={16} /></a></div>
         </div>
-      </section>
+      </Section>
     </main>
     <footer className="bg-cream-dark py-7"><div className="portfolio-wrap flex flex-col justify-between gap-4 sm:flex-row sm:items-center"><p className="text-xs text-muted-foreground">© {new Date().getFullYear()} Bernardo Orozco {t("— All rights reserved.")}</p><a href="#top" className="inline-flex items-center gap-2 text-xs text-ink-light">{t("Back to top")}<ArrowUp size={14} /></a></div></footer>
     <CaseStudyOverlay project={selected} onClose={closeProject} />
