@@ -2,6 +2,7 @@ import { test, expect } from "bun:test";
 import { resolveLanguage, detectLanguage, translate } from "./language";
 import { spanish } from "../data/translations";
 import { portfolioSpanish } from "../data/portfolioCopy";
+import { curatedSpanish } from "../data/curatedTranslations";
 import { projects } from "../data/projects";
 import { caseStudies } from "../data/caseStudies";
 
@@ -29,8 +30,8 @@ test("English is returned unchanged and Spanish looks up normalized source strin
   expect(translate(`  ${source}  `, "es")).toBe(portfolioSpanish[source]);
 });
 test("all project narrative and placeholder fields have translations without changing structural identifiers", () => {
-  const catalog = { ...spanish, ...portfolioSpanish };
-  const ignored = new Set(["slug", "year", "image", "ratio", "group", "layout"]);
+  const catalog = { ...spanish, ...portfolioSpanish, ...curatedSpanish };
+  const ignored = new Set(["slug", "year", "image", "ratio", "group", "layout", "kind"]);
   const missing = [];
   function visit(value, key = "") {
     if (ignored.has(key)) return;

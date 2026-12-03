@@ -13,6 +13,7 @@ interface ProjectCardProps {
   imageFit?: "cover" | "contain";
   id?: string;
   onOpen?: MouseEventHandler<HTMLAnchorElement>;
+  badge?: string;
 }
 
 export function ProjectCard({
@@ -25,6 +26,7 @@ export function ProjectCard({
   imageFit = "cover",
   id,
   onOpen,
+  badge,
 }: ProjectCardProps) {
   const { t } = useLanguage();
   return (
@@ -61,6 +63,7 @@ export function ProjectCard({
       <p className="mt-1.5 text-[10px] uppercase tracking-[0.15em] text-ink-muted">
         {t(category)}
       </p>
+      {badge && <p className="mt-1 text-[10px] uppercase tracking-normal text-ink-muted">{t(badge)}</p>}
     </Link>
   );
 }

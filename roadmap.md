@@ -27,7 +27,7 @@
 # Temporary project placeholders
 
 - [x] Replace all artwork within project detail pages with labeled neutral placeholders, preserve original assets and Work thumbnails, and verify after refresh.
-- [ ] Expand application-specific image slots across all projects, clarify their labels, distinguish proposed slots from existing references, and verify the rendered pages.
+- [x] Superseded by the curated collection: retain planned slots in the source archive and show only existing illustrated work.
 
 # Unified Work index
 
@@ -35,19 +35,26 @@
 
 # Complete language switching
 
-- [ ] Add an EN / ES control across desktop and mobile, keeping the current page and chosen language on navigation and refresh.
-- [ ] Translate all live pages, project narratives, captions, placeholder labels, and accessibility text; preserve names, links, artwork and downloadable documents.
-- [ ] Test translation coverage and verify switching across every project and main page.
+- [x] Add an EN / ES control across desktop and mobile, keeping the current page and chosen language on navigation and refresh.
+- [x] Translate all live pages, project narratives, captions, placeholder labels, and accessibility text; preserve names, links, artwork and downloadable documents.
+- [x] Test translation coverage and verify switching across every project and main page.
 
 # Single-page portfolio redesign
 
-- [ ] Replace the homepage with fixed numbered navigation, an editorial hero and a filtered project grid using existing images.
-- [ ] Add Systems, Exploration, Process and Contact sections, including email copy and current social links.
-- [ ] Open case studies in accessible overlays with identity details, applications, honest results and next-project navigation; preserve shared project URLs.
-- [ ] Verify the complete experience and EN / ES switching on desktop and mobile.
+- [x] Replace the homepage with fixed numbered navigation, an editorial hero and a filtered project grid using existing images.
+- [x] Add Systems, Exploration, Process and Contact sections, including email copy and current social links.
+- [x] Open case studies in accessible overlays with identity details, applications, honest results and next-project navigation; preserve shared project URLs.
+- [x] Verify the complete experience and EN / ES switching on desktop and mobile.
 
 # Centered typographic hero
 
-- [ ] Apply a full-height white hero with a centered, two-line condensed bold name, navy punctuation, the requested subtitle and black/outline buttons.
-- [ ] Update the fixed navigation to Home, Projects, Systems, Process, About and Contact; add the About section without removing Exploration content.
-- [ ] Add the availability and scroll cues, subtle line-by-line entrance motion and verify mobile text framing.
+- [x] Apply a full-height white hero with a centered, two-line condensed bold name, navy punctuation, the requested subtitle and black/outline buttons.
+- [x] Update the fixed navigation to Home, Projects, Systems, Process, About and Contact; add the About section without removing Exploration content.
+- [x] Add the availability and scroll cues, subtle line-by-line entrance motion and verify mobile text framing.
+
+# Accurate curated project collection
+
+- [x] Show four Selected Projects in the requested order and three Additional Work pieces, without altering the hero, navigation, typography, motion or palette.
+- [x] Consolidate duplicate cases, preserve source material, correct Sturio to 2018–2019 and distinguish client projects from independent concepts.
+- [x] Remove unsupported brand-strategy, web-design, deliverable and performance claims; show only existing illustrated applications.
+- [x] Keep old duplicate URLs pointing to parent cases and verify both languages, filters, overlays and next-project navigation.

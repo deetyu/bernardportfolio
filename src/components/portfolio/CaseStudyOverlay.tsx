@@ -27,6 +27,10 @@ export function CaseStudyOverlay({ project, onClose }: { project?: PortfolioProj
           <div className="cs-container px-6 pb-7 md:px-10">
             <p className="portfolio-label mb-3 text-primary">{t(project.category)}</p>
             <Dialog.Title className="font-serif text-4xl md:text-5xl font-normal">{t(project.title)}</Dialog.Title>
+            <dl className="mt-4 flex flex-wrap gap-x-8 gap-y-3 text-xs text-ink-muted">
+              <div><dt className="portfolio-label">{t("Project type")}</dt><dd className="mt-1">{t(project.kind === "concept" ? "Concept Project" : project.kind === "collection" ? "Collection" : "Client project")}</dd></div>
+              {project.slug === "sturio" && <div><dt className="portfolio-label">{t("Period")}</dt><dd className="mt-1">{project.year}</dd></div>}
+            </dl>
             <Dialog.Description id="case-overview" className="mt-5 max-w-3xl text-base leading-relaxed text-ink-light">{t(project.overview)}</Dialog.Description>
             <img src={project.image} alt={t(project.title)} className="mt-8 aspect-[16/8] max-h-[45vh] w-full object-contain bg-cream-dark" />
           </div>
@@ -35,7 +39,7 @@ export function CaseStudyOverlay({ project, onClose }: { project?: PortfolioProj
             <div><h2 className="cs-heading mb-4">{t("Delivered")}</h2><ul className="grid grid-cols-1 gap-2 text-sm text-ink-light sm:grid-cols-2">{study.delivered.map(item => <li key={item}>{t(item)}</li>)}</ul></div>
           </div></section>
           <section className="cs-section bg-cream-dark"><div className="cs-container">
-            <p className="portfolio-label mb-5 text-primary">{t("Identity system")}</p>
+            <p className="portfolio-label mb-5 text-primary">{t(project.slug === "sturio" ? "Creative approach" : "Identity system")}</p>
             <div className="grid gap-7 md:grid-cols-3">
               <div><h2 className="cs-heading mb-3">{t("Concept")}</h2><p className="text-sm leading-relaxed">{t(study.strategy?.description ?? project.solution)}</p></div>
               <div><h2 className="cs-heading mb-3">{t("Palette")}</h2><p className="text-sm leading-relaxed">{identity ? t(identity.palette) : ""}</p></div>

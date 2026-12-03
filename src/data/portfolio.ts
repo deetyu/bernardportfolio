@@ -6,13 +6,11 @@ import arya from "@/assets/projects/arya-hero.jpg";
 import sturio from "@/assets/projects/sturio-hero.jpg";
 import hacienda from "@/assets/projects/hacienda-hero.jpg";
 import flowers from "@/assets/projects/flowers-paid.jpg";
-import aryaDigital from "@/assets/projects/arya-landing.jpg";
-import sturioMarketing from "@/assets/projects/sturio-infographic.jpg";
 import consumer from "@/assets/projects/salsa-packaging.jpg";
 import amigurumi from "@/assets/projects/amigurumi-hero.jpg";
 import marks from "@/assets/projects/marks-hero.jpg";
-import { matchesFilter, nextSlug, projectFilterMembership, type ProjectFilter } from "./portfolioRules";
-export { filters, navigation, EMAIL, type ProjectFilter } from "./portfolioRules";
+import { matchesFilter, nextSlug, projectFilterMembership, selectedProjectSlugs, additionalProjectSlugs, type ProjectFilter } from "./portfolioRules";
+export { filters, navigation, EMAIL, canonicalProjectSlug, selectedProjectSlugs, additionalProjectSlugs, type ProjectFilter } from "./portfolioRules";
 
 export const socials = [{ label: "Behance", href: "https://www.behance.net/btm20/" }, { label: "LinkedIn", href: "https://www.linkedin.com/in/bernardo-orozco/" }];
 
@@ -21,14 +19,11 @@ const visuals: Record<string, { image: string; family?: string }> = {
   sturio: { image: sturio, family: "sturio" },
   "ex-hacienda-de-cedros": { image: hacienda, family: "ex-hacienda-de-cedros" },
   girasolia: { image: flowers, family: "girasolia" },
-  "flowers-campaign": { image: flowers, family: "girasolia" },
-  "arya-digital": { image: aryaDigital, family: "arya-cosmetics" },
-  "sturio-marketing": { image: sturioMarketing, family: "sturio" },
   "consumer-product": { image: consumer, family: "consumer-product" },
   "craft-studio": { image: amigurumi },
   "selected-marks": { image: marks },
 };
-const order = ["arya-cosmetics", "sturio", "ex-hacienda-de-cedros", "girasolia", "flowers-campaign", "arya-digital", "sturio-marketing", "consumer-product", "craft-studio", "selected-marks"];
+const order = [...selectedProjectSlugs, ...additionalProjectSlugs];
 export const portfolioProjects = order.flatMap(slug => {
   const project = projects.find(project => project.slug === slug);
   const visual = visuals[slug];
@@ -68,7 +63,7 @@ export const processSteps = [
   { title: "Build", text: "An identity system, tested across the applications where it needs to work." },
   { title: "Refine & deliver", text: "Resolve the details. Prepare the files and guidelines for consistent execution." },
 ];
-export const explorations = [{ slug: "flowers-campaign", label: "Campaign exploration" }, { slug: "selected-marks", label: "Logo refinement" }, { slug: "craft-studio", label: "Handmade, thoughtfully presented" }];
+export const explorations = [{ slug: "girasolia", label: "Campaign exploration" }, { slug: "selected-marks", label: "Logo refinement" }, { slug: "craft-studio", label: "Handmade, thoughtfully presented" }];
 export const heroCopy = {
   label: "Portfolio · Brand identity",
   subtitle: "Brand identity, visual systems and art direction, with strategy and detail.",

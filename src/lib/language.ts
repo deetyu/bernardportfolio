@@ -1,5 +1,6 @@
 import { spanish } from "@/data/translations";
 import { portfolioSpanish } from "@/data/portfolioCopy";
+import { curatedSpanish } from "@/data/curatedTranslations";
 
 export type Language = "en" | "es";
 export const LANGUAGE_STORAGE_KEY = "portfolio-language";
@@ -19,5 +20,5 @@ export function detectLanguage(navigatorLanguage?: string): Language {
 export function translate(text: string, language: Language): string {
   if (language === "en") return text;
   const key = text.replace(/\s+/g, " ").trim();
-  return portfolioSpanish[key] ?? spanish[key] ?? text;
+  return curatedSpanish[key] ?? portfolioSpanish[key] ?? spanish[key] ?? text;
 }

@@ -5,7 +5,7 @@ import { navigation } from "@/data/portfolio";
 import { LanguageSwitch } from "./LanguageSwitch";
 import { useLanguage } from "./LanguageProvider";
 
-export function PortfolioHeader() {
+export function PortfolioHeader({ headerHidden = false }: { headerHidden?: boolean }) {
   const { t } = useLanguage();
   const [menuOpen, setMenuOpen] = useState(false);
   const [active, setActive] = useState("projects");
@@ -21,7 +21,7 @@ export function PortfolioHeader() {
     window.addEventListener("keydown", close);
     return () => window.removeEventListener("keydown", close);
   }, []);
-  return <header className="hero-surface fixed inset-x-0 top-0 z-40">
+  return <header aria-hidden={headerHidden || undefined} className={`hero-surface fixed inset-x-0 top-0 z-40 ${headerHidden ? "invisible" : ""}`}>
     <div className="portfolio-wrap flex h-20 items-center justify-between gap-4">
       <a href="#top" aria-label="Bernardo Orozco" className="font-serif text-3xl italic text-primary">BO.</a>
       <nav aria-label={t("Main navigation")} className="hidden items-center gap-5 xl:gap-7 lg:flex">

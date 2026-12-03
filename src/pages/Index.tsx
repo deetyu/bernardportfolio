@@ -9,7 +9,7 @@ import { CaseStudyOverlay } from "@/components/portfolio/CaseStudyOverlay";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
 import { useDividerReveal } from "@/hooks/useDividerReveal";
 import { useIntroSequence } from "@/hooks/useIntroSequence";
-import { EMAIL, aboutCopy, heroCopy, explorations, filterProjects, filters, portfolioProjects, processSteps, socials, systemSteps, type ProjectFilter } from "@/data/portfolio";
+import { EMAIL, aboutCopy, heroCopy, explorations, filterProjects, filters, portfolioProjects, processSteps, socials, systemSteps, canonicalProjectSlug, selectedProjectSlugs, additionalProjectSlugs, type ProjectFilter } from "@/data/portfolio";
 import sturioDetail from "@/assets/projects/sturio-detail-1.jpg";
 
 function SectionTitle({ number, label, title, text }: { number: string; label: string; title: string; text?: string }) {
@@ -35,8 +35,14 @@ export default function Index() {
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const copyTimer = useRef<ReturnType<typeof setTimeout>>();
   const overlayOrigin = useRef(location.pathname);
-  const selected = portfolioProjects.find(project => project.slug === slug);
+  const canonicalSlug = canonicalProjectSlug(slug);
+  const selected = portfolioProjects.find(project => project.slug === canonicalSlug);
   const shown = filterProjects(filter);
+  const primary = shown.filter(project => selectedProjectSlugs.includes(project.slug));
+  const additional = shown.filter(project => additionalProjectSlugs.includes(project.slug));
+  useEffect(() => {
+    if (slug && canonicalSlug && slug !== canonicalSlug) navigate(`/work/${canonicalSlug}`, { replace: true });
+  }, [slug, canonicalSlug, navigate]);
   useEffect(() => () => { if (copyTimer.current) clearTimeout(copyTimer.current); }, []);
   useEffect(() => {
     if (location.pathname === "/work") document.getElementById("projects")?.scrollIntoView();
@@ -89,8 +95,14 @@ export default function Index() {
           </div>
           {slug && !selected && <p role="status" className="mb-6 text-primary">{t("Project not found")}. {t("This project isn't available. Explore the current selection below.")}</p>}
           <div key={filter} className="portfolio-gallery-grid animate-fade-in" data-project-grid>
-            {shown.map((project, index) => <ScrollReveal key={project.slug} delay={(index % 3) * 90}><ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" onOpen={rememberOrigin} /></ScrollReveal>)}
+            {primary.map((project, index) => <ScrollReveal key={project.slug} delay={(index % 3) * 90}><ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" onOpen={rememberOrigin} /></ScrollReveal>)}
           </div>
+          {additional.length > 0 && <div className="mt-16 md:mt-20" data-additional-work>
+            <h3 className="portfolio-label mb-7">{t("Additional Work")}</h3>
+            <div key={`additional-${filter}`} className="portfolio-gallery-grid animate-fade-in" data-additional-grid>
+              {additional.map((project, index) => <ScrollReveal key={project.slug} delay={index * 90}><ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" badge={project.kind === "concept" ? "Concept Project" : undefined} onOpen={rememberOrigin} /></ScrollReveal>)}
+            </div>
+          </div>}
         </div>
       </Section>
 
