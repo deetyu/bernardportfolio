@@ -76,8 +76,8 @@ export default function Index() {
             </div>
           </div>
           {slug && !selected && <p role="status" className="mb-6 text-primary">{t("Project not found")}. {t("This project isn't available. Explore the current selection below.")}</p>}
-          <div key={filter} className="portfolio-project-grid grid animate-fade-in" data-project-grid>
-            {shown.map((project, index) => <ScrollReveal key={project.slug} delay={(index % 3) * 90}><ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} description={project.services.slice(0, 2).map(service => t(service)).join(" · ")} image={project.image} imageFit="cover" showCaseStudyLink onOpen={rememberOrigin} className="[&>div:first-child]:mb-5 [&_.project-card-category]:mb-2 [&_.project-card-description]:mb-4 [&_.project-card-description]:text-sm" /></ScrollReveal>)}
+          <div key={filter} className="portfolio-gallery-grid animate-fade-in" data-project-grid>
+            {shown.map((project, index) => <ScrollReveal key={project.slug} delay={(index % 3) * 90}><ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" onOpen={rememberOrigin} /></ScrollReveal>)}
           </div>
         </div>
       </section>

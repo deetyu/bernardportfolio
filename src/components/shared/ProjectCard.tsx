@@ -1,5 +1,4 @@
 import { Link } from "react-router-dom";
-import { ArrowRight } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
 import type { MouseEventHandler } from "react";
@@ -8,11 +7,9 @@ interface ProjectCardProps {
   slug: string;
   title: string;
   category: string;
-  description?: string;
   image: string;
   className?: string;
   aspectRatio?: "landscape" | "portrait";
-  showCaseStudyLink?: boolean;
   imageFit?: "cover" | "contain";
   id?: string;
   onOpen?: MouseEventHandler<HTMLAnchorElement>;
@@ -22,11 +19,9 @@ export function ProjectCard({
   slug,
   title,
   category,
-  description,
   image,
   className,
   aspectRatio = "landscape",
-  showCaseStudyLink = false,
   imageFit = "cover",
   id,
   onOpen,
@@ -37,12 +32,12 @@ export function ProjectCard({
       id={id}
       onClick={onOpen}
       to={`/work/${slug}`}
-      className={cn("project-card flex h-full flex-col group focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink", className)}
+      className={cn("project-card group flex h-full flex-col focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink", className)}
     >
-      {/* Image Container */}
+      {/* Image first — takes center stage */}
       <div
         className={cn(
-          "relative shrink-0 overflow-hidden bg-cream-darker mb-8",
+          "relative shrink-0 overflow-hidden bg-cream-darker mb-4",
           aspectRatio === "landscape" ? "aspect-[3/2]" : "aspect-[4/5]"
         )}
       >
@@ -50,37 +45,22 @@ export function ProjectCard({
           src={image}
           alt={t(title)}
           loading="lazy"
-          className={cn("project-card-image w-full h-full", imageFit === "contain" ? "object-contain" : "object-cover")}
+          className={cn(
+            "w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-[1.03]",
+            imageFit === "contain" && "object-contain"
+          )}
         />
-        {/* Hover Overlay */}
-        <div className="absolute inset-0 bg-ink/0 group-hover:bg-ink/10 transition-colors duration-500 flex items-center justify-center">
-          <span className="opacity-0 group-hover:opacity-100 transition-opacity duration-500 text-sm font-medium tracking-wide text-primary-foreground flex items-center gap-2">
-            {t("View Project")} <ArrowRight size={16} strokeWidth={1.5} />
-          </span>
-        </div>
       </div>
 
-      {/* Text Content */}
-      <div className="flex flex-1 flex-col">
-        <h3 className="project-card-title mb-2 font-serif text-2xl leading-7 text-ink group-hover:opacity-70 transition-opacity duration-300">
-          {t(title)}
-        </h3>
-        <p className="project-card-category mb-4 text-[10px] leading-[18px] uppercase tracking-[0.15em] text-ink-light">
-          {t(category)}
-        </p>
-        {description && (
-          <p className="project-card-description mb-6 text-base leading-6 text-ink-light">
-            {t(description)}
-          </p>
-        )}
-        {showCaseStudyLink && (
-          <span className="mt-auto inline-flex w-fit items-center gap-2 border-b border-transparent pb-1 text-[11px] leading-4 uppercase tracking-[0.2em] text-ink group-hover:border-ink transition-colors duration-300">
-            {t("Read case study →")}
-          </span>
-        )}
-      </div>
+      {/* Title directly under the image, Cormorant serif */}
+      <h3 className="font-serif text-xl leading-snug text-ink transition-opacity duration-300 group-hover:opacity-70">
+        {t(title)}
+      </h3>
 
-
+      {/* Small understated category label, Karla */}
+      <p className="mt-1.5 text-[10px] uppercase tracking-[0.15em] text-ink-muted">
+        {t(category)}
+      </p>
     </Link>
   );
 }

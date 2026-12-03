@@ -130,11 +130,9 @@ export default function Work() {
                     slug={project.slug}
                     title={project.title}
                     category={project.category}
-                    description={project.description}
                     image={project.image}
                     aspectRatio="landscape"
                     imageFit={project.imageFit}
-                    showCaseStudyLink
                   />
                 </ScrollReveal>
               ))}
