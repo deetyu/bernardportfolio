@@ -9,7 +9,6 @@ import { CaseStudyOverlay } from "@/components/portfolio/CaseStudyOverlay";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
 import { EMAIL, aboutCopy, heroCopy, explorations, filterProjects, filters, portfolioProjects, processSteps, socials, systemSteps, type ProjectFilter } from "@/data/portfolio";
 import sturioDetail from "@/assets/projects/sturio-detail-1.jpg";
-import "@fontsource/barlow-condensed/800.css";
 
 function SectionTitle({ number, label, title, text }: { number: string; label: string; title: string; text?: string }) {
   const { t } = useLanguage();
@@ -77,7 +76,7 @@ export default function Index() {
             </div>
           </div>
           {slug && !selected && <p role="status" className="mb-6 text-primary">{t("Project not found")}. {t("This project isn't available. Explore the current selection below.")}</p>}
-          <div key={filter} className="grid animate-fade-in grid-cols-1 gap-x-7 gap-y-12 sm:grid-cols-2 lg:grid-cols-3" data-project-grid>
+          <div key={filter} className="portfolio-project-grid grid animate-fade-in" data-project-grid>
             {shown.map((project, index) => <ScrollReveal key={project.slug} delay={(index % 3) * 90}><ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} description={project.services.slice(0, 2).map(service => t(service)).join(" · ")} image={project.image} imageFit="cover" showCaseStudyLink onOpen={rememberOrigin} className="[&>div:first-child]:mb-5 [&_.project-card-category]:mb-2 [&_.project-card-description]:mb-4 [&_.project-card-description]:text-sm" /></ScrollReveal>)}
           </div>
         </div>
