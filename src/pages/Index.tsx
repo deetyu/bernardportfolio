@@ -8,6 +8,7 @@ import { PortfolioHeader } from "@/components/portfolio/PortfolioHeader";
 import { CaseStudyOverlay } from "@/components/portfolio/CaseStudyOverlay";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
 import { useDividerReveal } from "@/hooks/useDividerReveal";
+import { useIntroSequence } from "@/hooks/useIntroSequence";
 import { EMAIL, aboutCopy, heroCopy, explorations, filterProjects, filters, portfolioProjects, processSteps, socials, systemSteps, type ProjectFilter } from "@/data/portfolio";
 import sturioDetail from "@/assets/projects/sturio-detail-1.jpg";
 
@@ -50,16 +51,21 @@ export default function Index() {
   const closeProject = () => navigate(overlayOrigin.current.startsWith("/work/") ? "/#projects" : overlayOrigin.current, { replace: true });
   const rememberOrigin = () => { overlayOrigin.current = location.pathname + location.hash; };
 
+  const heroNameRef = useRef<HTMLHeadingElement>(null);
+  const heroRoleRef = useRef<HTMLParagraphElement>(null);
+  const { phase: introPhase, skip: skipIntro } = useIntroSequence(heroNameRef, heroRoleRef);
+  const introActive = introPhase === "pre" || introPhase === "paused" || introPhase === "playing";
+
   return <div className="min-h-dvh bg-background text-foreground">
     <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-background focus:p-3">{t("Skip to main content")}</a>
-    <PortfolioHeader />
+    <PortfolioHeader headerHidden={introActive} />
     <main id="top">
       <section className="hero-surface flex min-h-svh flex-col pt-24" data-hero>
         <div className="portfolio-wrap flex flex-1 flex-col items-center justify-center py-10 text-center md:py-12">
-          <p className="hero-fade mb-7 text-[10px] font-medium uppercase tracking-[0.25em] text-ink-light md:mb-8 md:text-xs">{t(heroCopy.label)}</p>
-          <h1 className="hero-name text-ink">
-            <span className="block overflow-hidden"><span className="hero-name-line block">Bernardo</span></span>
-            <span className="block overflow-hidden"><span className="hero-name-line hero-name-line-second block">Orozco<span className="text-primary">.</span></span></span>
+          <p ref={heroRoleRef} className={`hero-role hero-fade${introActive ? " intro-hero-role" : ""}`} style={{ animationDelay: introActive ? "0ms" : "300ms" }}>{t("Senior Brand & Visual Designer")}</p>
+          <h1 ref={heroNameRef} className={`hero-name text-ink${introActive ? " intro-centered" : ""}`}>
+            <span className="block overflow-hidden"><span className={`hero-name-line block${introActive ? " is-landed" : ""}`}>Bernardo</span></span>
+            <span className="block overflow-hidden"><span className={`hero-name-line hero-name-line-second block${introActive ? " is-landed" : ""}`}>Orozco<span className="text-primary">.</span></span></span>
           </h1>
           <p className="hero-fade mt-7 max-w-xl text-base leading-relaxed text-ink-light md:mt-8 md:text-lg" style={{ animationDelay: "300ms" }}>{t(heroCopy.subtitle)}</p>
           <div className="hero-fade mt-7 flex flex-wrap justify-center gap-3 md:mt-8" style={{ animationDelay: "440ms" }}>
