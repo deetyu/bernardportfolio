@@ -9,6 +9,7 @@ import { CaseStudyOverlay } from "@/components/portfolio/CaseStudyOverlay";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
 import { useDividerReveal } from "@/hooks/useDividerReveal";
 import { useIntroSequence } from "@/hooks/useIntroSequence";
+import { moreWork } from "@/data/additionalWork";
 import { EMAIL, aboutCopy, heroCopy, explorations, filterProjects, filters, portfolioProjects, processSteps, socials, systemSteps, canonicalProjectSlug, selectedProjectSlugs, additionalProjectSlugs, type ProjectFilter } from "@/data/portfolio";
 import sturioDetail from "@/assets/projects/sturio-detail-1.jpg";
 
@@ -123,6 +124,23 @@ export default function Index() {
             const project = portfolioProjects.find(project => project.slug === item.slug);
             return project ? <Link key={item.slug} to={`/work/${item.slug}`} onClick={rememberOrigin} className="group block"><div className="aspect-square overflow-hidden bg-cream-dark"><img src={project.image} alt={t(item.label)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></div><div className="mt-4 flex items-baseline justify-between gap-2"><h3 className="text-xl">{t(item.label)}</h3><ArrowUpRight size={16} className="shrink-0 text-primary" /></div></Link> : null;
           })}</div>
+        </div>
+      </Section>
+
+      <Section id="more-work" className="bg-cream-dark">
+        <div className="portfolio-wrap">
+          <ScrollReveal><SectionTitle number="+" label="More Selected Work" title="More selected work." text="A broader view of practice areas — packaging, identity, digital content, advertising and campaigns." /></ScrollReveal>
+          <div className="portfolio-gallery-grid">
+            {moreWork.map((item, index) => <ScrollReveal key={item.slug} delay={(index % 3) * 90}>
+              <Link to={`/project/${item.slug}`} className="project-card group flex h-full flex-col focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink" aria-label={`${t(item.title)} — ${t("View Project")}`}>
+                <div className="mb-4 flex aspect-[3/2] w-full items-center justify-center bg-cream-darker">
+                  <span className="text-[10px] uppercase tracking-[0.2em] text-ink-muted">{t("Artwork coming soon")}</span>
+                </div>
+                <h3 className="font-serif text-xl leading-snug text-ink transition-opacity duration-300 group-hover:opacity-70">{t(item.title)}</h3>
+                <p className="mt-1.5 text-[10px] uppercase tracking-[0.15em] text-ink-muted">{t(item.category)}</p>
+              </Link>
+            </ScrollReveal>)}
+          </div>
         </div>
       </Section>
 
