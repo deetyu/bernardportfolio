@@ -49,4 +49,5 @@ export const portfolioSpanish: Record<string, string> = {
   "Paid social": "Publicidad en redes sociales", "E-commerce visual strategy": "Estrategia visual de comercio electrónico",
   "Project not found": "Proyecto no encontrado", "This project isn't available. Explore the current selection below.": "Este proyecto no está disponible. Explora la selección actual abajo.",
   "Language": "Idioma", "Switch to Spanish": "Cambiar a español", "Switch to English": "Cambiar a inglés",
+  "Skip intro": "Saltar intro",
 };

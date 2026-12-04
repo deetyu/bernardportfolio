@@ -9,3 +9,4 @@
 - Localize visible copy through one language context and source-keyed data catalogs, persisting only the language preference locally so changing language never changes project identifiers or URLs.
 - Keep consolidated project URLs as aliases to parent cases and retain unused source sections in an unimported archive so curation does not destroy artwork references or imply unverified authorship.
 - Store category arrays on each project object and use the shared category predicate, controls and animated grid for every filterable portfolio collection; this keeps multi-category membership consistent without duplicate projects or navigation.
+- Animate the existing hero name with measured transform-only shared-element motion and a separate SVG intro layer; session eligibility and reduced-motion checks keep navigation and accessible static views uninterrupted.

@@ -105,6 +105,50 @@
 }
 
 @layer components {
+  .opening-intro {
+    position: fixed;
+    inset: 0;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    background: hsl(var(--background));
+    transition: opacity 1000ms cubic-bezier(0.65, 0, 0.35, 1);
+  }
+  .opening-intro[data-phase="travel"] { opacity: 0; pointer-events: none; }
+  .opening-star {
+    width: 152px;
+    height: 152px;
+    color: hsl(var(--ink));
+    opacity: 0;
+  }
+  .opening-intro[data-phase="star"] .opening-star {
+    animation: opening-star-draw 850ms cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+  .opening-intro[data-phase="name"] .opening-star {
+    opacity: 0;
+    transform: rotate(8deg) scale(1.18);
+    transition: opacity 450ms ease, transform 600ms ease;
+  }
+  .opening-skip { position: absolute; right: 24px; bottom: 24px; }
+  [data-intro-active="true"] main,
+  [data-intro-active="true"] footer { visibility: hidden; }
+  [data-intro-active="true"] .hero-name {
+    position: relative;
+    z-index: 60;
+    visibility: visible;
+    opacity: 0;
+    transform-origin: center;
+    will-change: transform, opacity;
+  }
+  [data-intro-phase="done"] .hero-name-line,
+  [data-intro-active="true"] .hero-name-line { animation: none; }
+  [data-intro-active="true"] .hero-fade { animation-play-state: paused; }
+  [data-intro-phase="hidden"] .hero-name-line { animation: none; }
+  @keyframes opening-star-draw {
+    from { opacity: 0; clip-path: circle(0% at 50% 50%); transform: rotate(-6deg) scale(0.88); }
+    20% { opacity: 1; }
+    to { opacity: 1; clip-path: circle(72% at 50% 50%); transform: rotate(0deg) scale(1); }
+  }
   .intro-screen {
     position: fixed;
     inset: 0;
@@ -196,7 +240,7 @@
     font-size: 96px;
     font-weight: 500;
     line-height: 0.82;
-    letter-spacing: -0.04em;
+    letter-spacing: 0;
   }
   .hero-name-line { animation: hero-name-enter 850ms cubic-bezier(0.16, 1, 0.3, 1) both; }
   .hero-name-line-second { animation-delay: 140ms; }
