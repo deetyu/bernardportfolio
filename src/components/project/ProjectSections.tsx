@@ -1,5 +1,4 @@
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
-import { ProjectPlaceholder } from "@/components/project/ProjectPlaceholder";
 import { projectImage } from "@/data/projectImages";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
 
@@ -11,11 +10,11 @@ export type ProjectSectionItem = {
 };
 
 /**
- * Reusable case-study layout patterns:
- * - feature: full-width featured image (campaigns, websites)
- * - split: image beside a short text column
- * - two: two-image comparison / application layout
- * - three: compact grid for related assets
+ * Editorial case-study layout patterns:
+ * - feature: full-width hero composition for a key visual
+ * - split: text column beside a large image, alternating sides
+ * - two: two-image editorial pair with staggered baselines
+ * - three: asymmetric trio — one large, two smaller
  * - single: alias of feature (legacy)
  */
 export type ProjectSection = {
@@ -49,11 +48,13 @@ function Figure({ image, label, caption, ratio = "landscape", alt }: ProjectSect
   return (
     <figure className="cs-figure">
       {imageUrl ? (
-        <div className={frameClassName}>
-          <img src={imageUrl} alt={alt} className="h-full w-full object-contain bg-cream-darker" loading="lazy" />
+        <div className={`${frameClassName} overflow-hidden bg-cream-darker`}>
+          <img src={imageUrl} alt={alt} className="h-full w-full object-cover" loading="lazy" />
         </div>
       ) : (
-        <ProjectPlaceholder label={label ?? alt} className={frameClassName} />
+        <div className={`${frameClassName} flex items-center justify-center bg-cream-darker`}>
+          <span className="cs-label text-ink-muted">{t(label ?? alt)}</span>
+        </div>
       )}
       {(label || caption) && (
         <figcaption className="cs-caption">
@@ -65,69 +66,88 @@ function Figure({ image, label, caption, ratio = "landscape", alt }: ProjectSect
   );
 }
 
-function SectionText({ section, index }: { section: ProjectSection; index: number }) {
+function SectionHeading({ section, index }: { section: ProjectSection; index: number }) {
   const { t } = useLanguage();
   return (
     <div>
-      <p className="cs-label mb-2">
+      <p className="cs-label mb-3">
         {String(index + 1).padStart(2, "0")}
         {section.kicker && <span className="text-ink-muted"> — {t(section.kicker)}</span>}
       </p>
-      <h3 className="cs-heading">{t(section.title)}</h3>
-      {section.description && <p className="cs-body mt-3">{t(section.description)}</p>}
+      <h3 className="cs-heading font-serif text-2xl leading-tight md:text-3xl">{t(section.title)}</h3>
+      {section.description && <p className="cs-body mt-4">{t(section.description)}</p>}
     </div>
   );
 }
 
 export function ProjectSections({ sections, projectTitle }: { sections: ProjectSection[]; projectTitle: string }) {
   const { t } = useLanguage();
+  const alt = (item: ProjectSectionItem) => `${t(projectTitle)} — ${t(item.label ?? "")}`;
+
   return (
     <>
       {sections.map((section, i) => {
         const layout = section.layout === "single" ? "feature" : section.layout ?? "two";
         const showGroup = section.group && section.group !== sections[i - 1]?.group;
-        const alt = (item: ProjectSectionItem) => `${t(projectTitle)} — ${t(item.label ?? section.title)}`;
         const reverse = i % 2 === 1;
 
         return (
           <section key={`${section.title}-${i}`} className="cs-section">
             <div className="cs-container">
               {showGroup && (
-                <p className="cs-group">{section.group ? t(groupLabel[section.group]) : ""}</p>
+                <ScrollReveal>
+                  <p className="cs-group">{section.group ? t(groupLabel[section.group]) : ""}</p>
+                </ScrollReveal>
               )}
 
               {layout === "split" ? (
-                <div className="grid grid-cols-1 items-center gap-6 md:grid-cols-12 md:gap-10">
+                <div className="grid grid-cols-1 items-center gap-8 md:grid-cols-12 md:gap-12">
                   <ScrollReveal className={`md:col-span-4 ${reverse ? "md:order-2 md:col-start-9" : ""}`}>
-                    <SectionText section={section} index={i} />
+                    <SectionHeading section={section} index={i} />
                   </ScrollReveal>
                   <ScrollReveal className={`md:col-span-8 ${reverse ? "md:order-1" : ""}`} delay={100}>
-                    <div className="space-y-6">
+                    <div className="space-y-8">
                       {section.items.map((item, j) => (
                         <Figure key={`${item.image ?? item.label}-${j}`} {...item} alt={alt(item)} />
                       ))}
                     </div>
                   </ScrollReveal>
                 </div>
-              ) : (
+              ) : layout === "three" ? (
                 <>
                   <ScrollReveal>
-                    <div className="mb-6 grid grid-cols-1 gap-3 md:grid-cols-12 md:gap-10">
+                    <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-10">
                       <div className="md:col-span-5">
-                        <SectionText section={{ ...section, description: undefined }} index={i} />
+                        <SectionHeading section={{ ...section, description: undefined }} index={i} />
                       </div>
                       {section.description && (
-                        <p className="cs-body md:col-span-6 md:col-start-7 md:pt-6">{t(section.description)}</p>
+                        <p className="cs-body md:col-span-6 md:col-start-7 md:pt-8">{t(section.description)}</p>
                       )}
                     </div>
                   </ScrollReveal>
-                  <div
-                    className={`grid gap-6 md:gap-8 ${
-                      layout === "three" ? "grid-cols-1 md:grid-cols-3" : layout === "two" ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"
-                    }`}
-                  >
+                  <div className="grid grid-cols-1 gap-8 md:grid-cols-2">
                     {section.items.map((item, j) => (
-                      <ScrollReveal key={`${item.image ?? item.label}-${j}`} delay={(j % 3) * 100}>
+                      <ScrollReveal key={`${item.image ?? item.label}-${j}`} delay={(j % 2) * 120} className={j === 0 && section.items.length === 3 ? "md:col-span-2" : ""}>
+                        <Figure {...item} alt={alt(item)} />
+                      </ScrollReveal>
+                    ))}
+                  </div>
+                </>
+              ) : (
+                <>
+                  <ScrollReveal>
+                    <div className="mb-8 grid grid-cols-1 gap-4 md:grid-cols-12 md:gap-10">
+                      <div className="md:col-span-5">
+                        <SectionHeading section={{ ...section, description: undefined }} index={i} />
+                      </div>
+                      {section.description && (
+                        <p className="cs-body md:col-span-6 md:col-start-7 md:pt-8">{t(section.description)}</p>
+                      )}
+                    </div>
+                  </ScrollReveal>
+                  <div className={`grid gap-8 ${layout === "two" ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"}`}>
+                    {section.items.map((item, j) => (
+                      <ScrollReveal key={`${item.image ?? item.label}-${j}`} delay={layout === "two" ? (j % 2) * 120 : 0}>
                         <Figure {...item} alt={alt(item)} />
                       </ScrollReveal>
                     ))}
@@ -136,7 +156,9 @@ export function ProjectSections({ sections, projectTitle }: { sections: ProjectS
               )}
 
               {section.footnote && (
-                <p className="mt-6 max-w-2xl font-serif text-lg italic text-ink md:text-xl">{t(section.footnote)}</p>
+                <ScrollReveal>
+                  <p className="mt-8 max-w-2xl font-serif text-lg italic text-ink md:text-xl">{t(section.footnote)}</p>
+                </ScrollReveal>
               )}
             </div>
           </section>

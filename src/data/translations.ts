@@ -140,6 +140,8 @@ export const spanish: Record<string, string> = {
   "Delivered": "Entregables",
   "Built to": "Diseñado para",
   "Next Project": "Siguiente proyecto",
+  "Previous Project": "Proyecto anterior",
+  "Independent concept project": "Proyecto conceptual independiente",
   "Back to all projects": "Volver a todos los proyectos",
   "The page you're looking for doesn't exist.": "La página que buscas no existe.",
   "Return Home": "Volver al inicio",

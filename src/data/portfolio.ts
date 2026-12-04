@@ -36,6 +36,12 @@ export function filterProjects(filter: ProjectFilter) {
 export function nextProjectSlug(slug: string) {
   return nextSlug(portfolioProjects.map(project => project.slug), slug);
 }
+export function prevProjectSlug(slug: string) {
+  const slugs = portfolioProjects.map(project => project.slug);
+  const index = slugs.indexOf(slug);
+  if (index <= 0) return undefined;
+  return slugs[index - 1];
+}
 
 // Keep original references intact. Overlay applications only show documented images;
 // proposed, unillustrated slots remain in the original case-study data for planning.

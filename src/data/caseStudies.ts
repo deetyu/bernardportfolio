@@ -32,14 +32,32 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       },
       {
         "group": "applications",
+        "title": "E-commerce & campaign visuals",
+        "kicker": "Digital applications",
+        "description": "The identity extends into landing and campaign compositions built on the same visual system.",
+        "layout": "two",
+        "items": [
+          {
+            "image": "arya-landing",
+            "label": "Landing page — brand application"
+          },
+          {
+            "image": "arya-detail-1",
+            "label": "Identity detail"
+          }
+        ]
+      },
+      {
+        "group": "applications",
         "title": "Print-ready label system",
         "kicker": "Packaging",
         "description": "A shared visual architecture keeps the product range recognizable across packaging and label applications.",
-        "layout": "feature",
+        "layout": "split",
         "items": [
           {
             "image": "arya-packaging",
-            "label": "Product range — packaging overview"
+            "label": "Product range — packaging overview",
+            "ratio": "portrait"
           }
         ]
       }
@@ -62,12 +80,14 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         "items": [
           {
             "image": "sturio-corporate",
-            "label": "Corporate identity overview"
+            "label": "Corporate identity overview",
+            "ratio": "landscape"
           },
           {
             "image": "sturio-web",
             "label": "Website — landing hero",
-            "caption": "Provisional artwork from the portfolio"
+            "caption": "Provisional artwork from the portfolio",
+            "ratio": "landscape"
           }
         ],
         "group": "applications",
@@ -81,7 +101,8 @@ export const caseStudies: Record<string, CaseStudyContent> = {
           {
             "image": "sturio-display",
             "label": "Display campaign — key visual",
-            "caption": "Concept work — not a live campaign"
+            "caption": "Concept work — not a live campaign",
+            "ratio": "wide"
           }
         ],
         "group": "applications",
@@ -140,11 +161,12 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         "title": "A brand designed for the physical environment",
         "kicker": "Stationery · Signage · Hospitality",
         "description": "The identity moves into the experience of the property through stationery, hospitality collateral and on-site signage.",
-        "layout": "feature",
+        "layout": "split",
         "items": [
           {
             "image": "hacienda-signage",
-            "label": "Signage — property application"
+            "label": "Signage — property application",
+            "ratio": "portrait"
           }
         ]
       },
@@ -183,7 +205,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         "title": "Sunflower, expressive type and a warm palette",
         "kicker": "Logo · Guidelines",
         "description": "A stylized sunflower and expressive typography give the floral brand a distinctive foundation, built around 'Flores que iluminan tus momentos.'",
-        "layout": "two",
+        "layout": "split",
         "items": [
           {
             "image": "girasolia-identity",
@@ -281,11 +303,12 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         "title": "Recognition, redrawn with precision",
         "kicker": "Selected marks",
         "description": "A selection of logo redraws, vector recreations and refinements across jewelry, architecture, ecology, pet care, food and home services.",
-        "layout": "feature",
+        "layout": "three",
         "items": [
           {
             "image": "marks-hero",
-            "label": "Selected marks — overview"
+            "label": "Selected marks — overview",
+            "ratio": "wide"
           }
         ]
       },
