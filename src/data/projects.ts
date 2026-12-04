@@ -1,6 +1,9 @@
+import type { ProjectCategory } from "./portfolioRules";
+
 export const projects = [
   {
     "slug": "arya-cosmetics",
+    "categories": ["Branding", "Packaging", "Digital"] as ProjectCategory[],
     "title": "AR·YA Cosmetics",
     "category": "Brand Identity · Packaging",
     "year": "2024",
@@ -18,6 +21,7 @@ export const projects = [
   },
   {
     "slug": "sturio",
+    "categories": ["Digital", "Campaigns"] as ProjectCategory[],
     "title": "Sturio",
     "category": "Graphic Design · Marketing · Video",
     "year": "2018–2019",
@@ -36,6 +40,7 @@ export const projects = [
   },
   {
     "slug": "ex-hacienda-de-cedros",
+    "categories": ["Branding", "Digital"] as ProjectCategory[],
     "title": "Ex Hacienda de Cedros",
     "category": "Brand Identity · Hospitality",
     "year": "2024",
@@ -54,6 +59,7 @@ export const projects = [
   },
   {
     "slug": "girasolia",
+    "categories": ["Branding", "Digital", "Campaigns"] as ProjectCategory[],
     "title": "Girasolía",
     "category": "Concept Project · Brand Identity · Campaign",
     "year": "",
@@ -72,6 +78,7 @@ export const projects = [
   },
   {
     "slug": "selected-marks",
+    "categories": ["Branding"] as ProjectCategory[],
     "title": "Selected Marks",
     "category": "Logo Design · Logo Refinement",
     "year": "2023–2024",
@@ -90,6 +97,7 @@ export const projects = [
   },
   {
     "slug": "consumer-product",
+    "categories": ["Packaging"] as ProjectCategory[],
     "title": "Consumer Product",
     "category": "Packaging · Label Design",
     "year": "2024",
@@ -106,6 +114,7 @@ export const projects = [
   },
   {
     "slug": "craft-studio",
+    "categories": ["Branding", "Digital"] as ProjectCategory[],
     "title": "Amigurumi",
     "category": "Branding · Collateral · Social",
     "year": "2023",

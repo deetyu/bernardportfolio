@@ -9,7 +9,7 @@ import flowers from "@/assets/projects/flowers-paid.jpg";
 import consumer from "@/assets/projects/salsa-packaging.jpg";
 import amigurumi from "@/assets/projects/amigurumi-hero.jpg";
 import marks from "@/assets/projects/marks-hero.jpg";
-import { matchesFilter, nextSlug, projectFilterMembership, selectedProjectSlugs, additionalProjectSlugs, type ProjectFilter } from "./portfolioRules";
+import { filterProjectCollection, nextSlug, selectedProjectSlugs, additionalProjectSlugs, type ProjectFilter } from "./portfolioRules";
 export { filters, navigation, EMAIL, canonicalProjectSlug, selectedProjectSlugs, additionalProjectSlugs, type ProjectFilter } from "./portfolioRules";
 
 export const socials = [{ label: "Behance", href: "https://www.behance.net/btm20/" }, { label: "LinkedIn", href: "https://www.linkedin.com/in/bernardo-orozco/" }];
@@ -27,11 +27,11 @@ const order = [...selectedProjectSlugs, ...additionalProjectSlugs];
 export const portfolioProjects = order.flatMap(slug => {
   const project = projects.find(project => project.slug === slug);
   const visual = visuals[slug];
-  return project && visual ? [{ ...project, ...visual, filters: projectFilterMembership[slug] ?? [], caseStudy: caseStudies[slug] }] : [];
+  return project && visual ? [{ ...project, ...visual, caseStudy: caseStudies[slug] }] : [];
 });
 export type PortfolioProject = typeof portfolioProjects[number];
 export function filterProjects(filter: ProjectFilter) {
-  return portfolioProjects.filter(project => matchesFilter(project.slug, filter));
+  return filterProjectCollection(portfolioProjects, filter);
 }
 export function nextProjectSlug(slug: string) {
   return nextSlug(portfolioProjects.map(project => project.slug), slug);

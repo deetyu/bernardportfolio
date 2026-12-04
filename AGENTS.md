@@ -8,3 +8,4 @@
 - Keep the single-page portfolio's filter metadata and editorial copy in the data layer, and render shared case-study sections inside route-backed accessible dialogs so project URLs stay shareable.
 - Localize visible copy through one language context and source-keyed data catalogs, persisting only the language preference locally so changing language never changes project identifiers or URLs.
 - Keep consolidated project URLs as aliases to parent cases and retain unused source sections in an unimported archive so curation does not destroy artwork references or imply unverified authorship.
+- Store category arrays on each project object and use the shared category predicate, controls and animated grid for every filterable portfolio collection; this keeps multi-category membership consistent without duplicate projects or navigation.

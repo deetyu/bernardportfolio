@@ -1,16 +1,11 @@
-export const filters = ["All", "Identity", "Packaging", "Digital", "Campaigns"] as const;
+export const filters = ["All", "Branding", "Packaging", "Digital", "Campaigns"] as const;
 export type ProjectFilter = typeof filters[number];
-export const projectFilterMembership: Record<string, ProjectFilter[]> = {
-  "arya-cosmetics": ["Identity", "Packaging"],
-  sturio: ["Digital", "Campaigns"],
-  "ex-hacienda-de-cedros": ["Identity"],
-  girasolia: ["Identity", "Campaigns"],
-  "consumer-product": ["Packaging"],
-  "craft-studio": ["Identity", "Packaging"],
-  "selected-marks": ["Identity"],
-};
-export function matchesFilter(slug: string, filter: ProjectFilter) {
-  return filter === "All" || Boolean(projectFilterMembership[slug]?.includes(filter));
+export type ProjectCategory = Exclude<ProjectFilter, "All">;
+export function matchesFilter(project: { categories: readonly ProjectCategory[] }, filter: ProjectFilter) {
+  return filter === "All" || project.categories.includes(filter);
+}
+export function filterProjectCollection<T extends { categories: readonly ProjectCategory[] }>(projects: readonly T[], filter: ProjectFilter): T[] {
+  return projects.filter(project => matchesFilter(project, filter));
 }
 export const navigation = [{ id: "top", label: "Home" }, { id: "projects", label: "Projects" }, { id: "systems", label: "Systems" }, { id: "process", label: "Process" }, { id: "about", label: "About" }, { id: "contact", label: "Contact" }];
 export const EMAIL = "boboteme@gmail.com";

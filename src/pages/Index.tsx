@@ -6,11 +6,13 @@ import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { PortfolioHeader } from "@/components/portfolio/PortfolioHeader";
 import { CaseStudyOverlay } from "@/components/portfolio/CaseStudyOverlay";
+import { FilteredProjectGrid, ProjectFilterControls, useProjectFilter } from "@/components/portfolio/ProjectFilters";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
 import { useDividerReveal } from "@/hooks/useDividerReveal";
 import { useIntroSequence } from "@/hooks/useIntroSequence";
 import { moreWork } from "@/data/additionalWork";
-import { EMAIL, aboutCopy, heroCopy, explorations, filterProjects, filters, portfolioProjects, processSteps, socials, systemSteps, canonicalProjectSlug, selectedProjectSlugs, additionalProjectSlugs, type ProjectFilter } from "@/data/portfolio";
+import { EMAIL, aboutCopy, heroCopy, explorations, portfolioProjects, processSteps, socials, systemSteps, canonicalProjectSlug, selectedProjectSlugs, additionalProjectSlugs } from "@/data/portfolio";
+import { filterProjectCollection } from "@/data/portfolioRules";
 import sturioDetail from "@/assets/projects/sturio-detail-1.jpg";
 
 function SectionTitle({ number, label, title, text }: { number: string; label: string; title: string; text?: string }) {
@@ -32,15 +34,16 @@ export default function Index() {
   const { slug } = useParams<{ slug: string }>();
   const location = useLocation();
   const navigate = useNavigate();
-  const [filter, setFilter] = useState<ProjectFilter>("All");
+  const { filter, displayFilter, isTransitioning, setFilter } = useProjectFilter();
   const [copyState, setCopyState] = useState<"idle" | "copied" | "error">("idle");
   const copyTimer = useRef<ReturnType<typeof setTimeout>>();
   const overlayOrigin = useRef(location.pathname);
   const canonicalSlug = canonicalProjectSlug(slug);
   const selected = portfolioProjects.find(project => project.slug === canonicalSlug);
-  const shown = filterProjects(filter);
-  const primary = shown.filter(project => selectedProjectSlugs.includes(project.slug));
-  const additional = shown.filter(project => additionalProjectSlugs.includes(project.slug));
+  const primary = portfolioProjects.filter(project => selectedProjectSlugs.includes(project.slug));
+  const additional = portfolioProjects.filter(project => additionalProjectSlugs.includes(project.slug));
+  const shownAdditional = filterProjectCollection(additional, displayFilter);
+  const shownCount = filterProjectCollection([...portfolioProjects, ...moreWork], displayFilter).length;
   useEffect(() => {
     if (slug && canonicalSlug && slug !== canonicalSlug) navigate(`/work/${canonicalSlug}`, { replace: true });
   }, [slug, canonicalSlug, navigate]);
@@ -90,19 +93,18 @@ export default function Index() {
         <div className="portfolio-wrap">
           <div className="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
             <div><p className="portfolio-label mb-4"><span className="mr-3 text-primary">01</span>{t("Selected projects")}</p><h2 className="portfolio-section-title">{t("Identity in context.")}</h2></div>
-            <div role="group" aria-label={t("Project filters")} className="flex flex-wrap gap-1">
-              {filters.map(option => <Button key={option} variant="ghost" size="sm" aria-pressed={filter === option} onClick={() => setFilter(option)} className={`rounded-none px-3 text-xs ${filter === option ? "bg-primary text-primary-foreground hover:bg-primary/90 hover:text-primary-foreground" : "text-muted-foreground"}`}>{t(option)}</Button>)}
-            </div>
+            <ProjectFilterControls filter={filter} onChange={setFilter} />
           </div>
           {slug && !selected && <p role="status" className="mb-6 text-primary">{t("Project not found")}. {t("This project isn't available. Explore the current selection below.")}</p>}
-          <div key={filter} className="portfolio-gallery-grid animate-fade-in" data-project-grid>
-            {primary.map((project, index) => <ScrollReveal key={project.slug} delay={(index % 3) * 90}><ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" onOpen={rememberOrigin} /></ScrollReveal>)}
-          </div>
-          {additional.length > 0 && <div className="mt-16 md:mt-20" data-additional-work>
+          <p role="status" aria-live="polite" className="sr-only">{shownCount} {t("projects shown")}</p>
+          <FilteredProjectGrid projects={primary} filter={displayFilter} isTransitioning={isTransitioning} gridId="selected">
+            {project => <ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" onOpen={rememberOrigin} />}
+          </FilteredProjectGrid>
+          {shownAdditional.length > 0 && <div className="mt-16 md:mt-20" data-additional-work>
             <h3 className="portfolio-label mb-7">{t("Additional Work")}</h3>
-            <div key={`additional-${filter}`} className="portfolio-gallery-grid animate-fade-in" data-additional-grid>
-              {additional.map((project, index) => <ScrollReveal key={project.slug} delay={index * 90}><ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" badge={project.kind === "concept" ? "Concept Project" : undefined} onOpen={rememberOrigin} /></ScrollReveal>)}
-            </div>
+            <FilteredProjectGrid projects={additional} filter={displayFilter} isTransitioning={isTransitioning} gridId="additional">
+              {project => <ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" badge={project.kind === "concept" ? "Concept Project" : undefined} onOpen={rememberOrigin} />}
+            </FilteredProjectGrid>
           </div>}
         </div>
       </Section>
@@ -130,8 +132,9 @@ export default function Index() {
       <Section id="more-work" className="bg-cream-dark">
         <div className="portfolio-wrap">
           <ScrollReveal><SectionTitle number="+" label="More Selected Work" title="More selected work." text="A broader view of practice areas — packaging, identity, digital content, advertising and campaigns." /></ScrollReveal>
-          <div className="portfolio-gallery-grid">
-            {moreWork.map((item, index) => <ScrollReveal key={item.slug} delay={(index % 3) * 90}>
+          <div className="mb-8"><ProjectFilterControls filter={filter} onChange={setFilter} /></div>
+          <FilteredProjectGrid projects={moreWork} filter={displayFilter} isTransitioning={isTransitioning} gridId="temporary">
+            {item =>
               <Link to={`/project/${item.slug}`} className="project-card group flex h-full flex-col focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink" aria-label={`${t(item.title)} — ${t("View Project")}`}>
                 <div className="mb-4 flex aspect-[3/2] w-full items-center justify-center bg-cream-darker">
                   <span className="text-[10px] uppercase tracking-[0.2em] text-ink-muted">{t("Artwork coming soon")}</span>
@@ -139,8 +142,8 @@ export default function Index() {
                 <h3 className="font-serif text-xl leading-snug text-ink transition-opacity duration-300 group-hover:opacity-70">{t(item.title)}</h3>
                 <p className="mt-1.5 text-[10px] uppercase tracking-[0.15em] text-ink-muted">{t(item.category)}</p>
               </Link>
-            </ScrollReveal>)}
-          </div>
+            }
+          </FilteredProjectGrid>
         </div>
       </Section>
 

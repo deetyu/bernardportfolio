@@ -58,3 +58,8 @@
 - [x] Consolidate duplicate cases, preserve source material, correct Sturio to 2018–2019 and distinguish client projects from independent concepts.
 - [x] Remove unsupported brand-strategy, web-design, deliverable and performance claims; show only existing illustrated applications.
 - [x] Keep old duplicate URLs pointing to parent cases and verify both languages, filters, overlays and next-project navigation.
+
+# Functional project category filtering
+
+- [x] Assign the requested categories to the seven existing and five temporary projects, using one shared dynamic filter across project grids.
+- [x] Preserve project links and intro motion; verify selection, transitions and All reset on desktop, tablet and mobile.

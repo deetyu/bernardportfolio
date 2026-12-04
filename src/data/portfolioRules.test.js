@@ -1,7 +1,8 @@
 import { expect, test } from "bun:test";
 import { projects } from "./projects";
 import { caseStudies } from "./caseStudies";
-import { EMAIL, filters, matchesFilter, navigation, nextSlug, projectFilterMembership, selectedProjectSlugs, additionalProjectSlugs, canonicalProjectSlug } from "./portfolioRules";
+import { EMAIL, filters, matchesFilter, filterProjectCollection, navigation, nextSlug, selectedProjectSlugs, additionalProjectSlugs, canonicalProjectSlug } from "./portfolioRules";
+import { moreWork } from "./additionalWork";
 
 test("four primary cases appear in the exact requested order", () => {
  expect(selectedProjectSlugs).toEqual(["arya-cosmetics", "sturio", "ex-hacienda-de-cedros", "girasolia"]);
@@ -45,10 +46,46 @@ test("all active case sections use existing image references, never proposed ima
  }
 });
 test("requested filters still select the curated projects", () => {
- expect(filters).toEqual(["All", "Identity", "Packaging", "Digital", "Campaigns"]);
- expect(Object.keys(projectFilterMembership).filter(slug => matchesFilter(slug, "Packaging"))).toEqual(["arya-cosmetics", "consumer-product", "craft-studio"]);
- expect(Object.keys(projectFilterMembership).filter(slug => matchesFilter(slug, "All"))).toHaveLength(7);
- expect(matchesFilter("sturio", "Identity")).toBe(false);
+ expect(filters).toEqual(["All", "Branding", "Packaging", "Digital", "Campaigns"]);
+ expect(filterProjectCollection(projects, "Packaging").map(project => project.slug)).toEqual(["arya-cosmetics", "consumer-product"]);
+ expect(filterProjectCollection(projects, "All")).toHaveLength(7);
+ expect(matchesFilter(projects.find(project => project.slug === "sturio"), "Branding")).toBe(false);
+});
+const assignments = [
+ ["AR·YA Cosmetics", ["Branding", "Packaging", "Digital"]],
+ ["Sturio", ["Digital", "Campaigns"]],
+ ["Ex Hacienda de Cedros", ["Branding", "Digital"]],
+ ["Girasolía", ["Branding", "Digital", "Campaigns"]],
+ ["Consumer Product", ["Packaging"]],
+ ["Amigurumi", ["Branding", "Digital"]],
+ ["Selected Marks", ["Branding"]],
+ ["Packaging & Label Design", ["Packaging"]],
+ ["Brand Identity", ["Branding"]],
+ ["Social Media Design", ["Digital", "Campaigns"]],
+ ["Marketing & Advertising", ["Digital", "Campaigns"]],
+ ["Visual Campaigns", ["Campaigns", "Digital"]],
+];
+const allProjects = [...projects, ...moreWork];
+for (const [title, categories] of assignments) test(`${title} has exactly the requested category assignments`, () => {
+ const project = allProjects.find(project => project.title === title);
+ expect(project?.categories).toEqual(categories);
+ for (const filter of filters) expect(filterProjectCollection(allProjects, filter).includes(project)).toBe(filter === "All" || categories.includes(filter));
+});
+test("All restores every unique project without changing order, links or source data", () => {
+ const original = JSON.stringify(allProjects);
+ for (const filter of filters) filterProjectCollection(allProjects, filter);
+ const restored = filterProjectCollection(allProjects, "All");
+ expect(restored).toEqual(allProjects);
+ expect(restored).toHaveLength(12);
+ expect(new Set(restored.map(project => project.slug)).size).toBe(12);
+ expect(JSON.stringify(allProjects)).toBe(original);
+});
+test("the same reusable filter handles curated and temporary collections", () => {
+ for (const [filter, count] of [["Branding", 6], ["Packaging", 3], ["Digital", 8], ["Campaigns", 5]]) {
+  expect(filterProjectCollection(allProjects, filter)).toHaveLength(count);
+  expect(filterProjectCollection(allProjects, filter)).toEqual([...filterProjectCollection(projects, filter), ...filterProjectCollection(moreWork, filter)]);
+ }
+ expect(filterProjectCollection([{ slug: "new", categories: ["Packaging", "Digital"] }], "Digital")).toHaveLength(1);
 });
 test("navigation remains unchanged and next-project loops through all seven cases", () => {
  expect(navigation.map(item => item.id)).toEqual(["top", "projects", "systems", "process", "about", "contact"]);
