@@ -21,7 +21,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         "group": "identity",
         "title": "Geometric structure, clarity and balance",
         "kicker": "Logo · Typography · Palette",
-        "description": "A double 'A' monogram built around a central axis of symmetry, supported by structured typography and a restrained palette.",
+        "description": "A double 'A' monogram built around a central axis of symmetry, supported by structured typography and a restrained palette. The symmetry of the mark expresses balance — the same quality the brand communicates through its formulations.",
         "layout": "feature",
         "items": [
           {
@@ -32,9 +32,24 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       },
       {
         "group": "applications",
-        "title": "E-commerce & campaign visuals",
-        "kicker": "Digital applications",
-        "description": "The identity extends into landing and campaign compositions built on the same visual system.",
+        "title": "Print-ready label system",
+        "kicker": "Packaging",
+        "description": "A shared visual architecture keeps the product range recognizable across packaging and label applications. Each product shares the same typographic hierarchy, letting the formulation — not decoration — lead the shelf presence.",
+        "footnote": "The label system was prepared for production, with print-ready files and a structure that scales to new products.",
+        "layout": "split",
+        "items": [
+          {
+            "image": "arya-packaging",
+            "label": "Product range — packaging overview",
+            "ratio": "portrait"
+          }
+        ]
+      },
+      {
+        "group": "applications",
+        "title": "From packaging to digital touchpoints",
+        "kicker": "E-commerce · Campaign",
+        "description": "The identity extends into landing and campaign compositions built on the same visual system, so the brand is recognizable from the first advertisement to the checkout experience.",
         "layout": "two",
         "items": [
           {
@@ -42,22 +57,22 @@ export const caseStudies: Record<string, CaseStudyContent> = {
             "label": "Landing page — brand application"
           },
           {
-            "image": "arya-detail-1",
-            "label": "Identity detail"
+            "image": "arya-email",
+            "label": "Email — campaign direction"
           }
         ]
       },
       {
         "group": "applications",
-        "title": "Print-ready label system",
-        "kicker": "Packaging",
-        "description": "A shared visual architecture keeps the product range recognizable across packaging and label applications.",
+        "title": "Identity in detail",
+        "kicker": "Art direction",
+        "description": "Close-up studies of the identity applications: typographic rhythm, monogram placement and the restrained palette at work.",
         "layout": "split",
         "items": [
           {
-            "image": "arya-packaging",
-            "label": "Product range — packaging overview",
-            "ratio": "portrait"
+            "image": "arya-detail-1",
+            "label": "Identity detail",
+            "ratio": "landscape"
           }
         ]
       }
@@ -70,13 +85,13 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     "builtTo": "Give the skincare range a recognizable identity and consistent packaging presentation.",
     "note": "Digital artwork is preserved in the source archive but is not presented as delivered client work because its status is provisional."
   },
-  "sturio": {
+  sturio: {
     "role": "Graphic Design, Marketing & Video Editing",
     "sections": [
       {
         "title": "Marketing assets",
         "kicker": "Marketing Assets",
-        "description": "Existing corporate and digital compositions are retained as communication references, without claiming authorship of the complete identity.",
+        "description": "Communication layouts adapted from the existing brand context: corporate compositions and web visuals that keep technical messaging clear for a business audience.",
         "items": [
           {
             "image": "sturio-corporate",
@@ -92,6 +107,23 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         ],
         "group": "applications",
         "layout": "two"
+      },
+      {
+        "title": "Communication design in detail",
+        "kicker": "Collateral",
+        "description": "Supporting compositions explore how the communication system behaves across formats and reading distances.",
+        "layout": "two",
+        "items": [
+          {
+            "image": "sturio-detail-1",
+            "label": "Communication detail"
+          },
+          {
+            "image": "sturio-detail-2",
+            "label": "Layout detail"
+          }
+        ],
+        "group": "applications"
       },
       {
         "title": "Display banners",
@@ -111,7 +143,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       {
         "title": "The anatomy of a digital ecosystem",
         "kicker": "Infographic",
-        "description": "An editorial information-design exploration organizes strategy, technology, experience and performance through modular layouts and clear hierarchy.",
+        "description": "An editorial information-design exploration organizes strategy, technology, experience and performance through modular layouts and clear hierarchy — dense content made scannable.",
         "items": [
           {
             "image": "sturio-infographic-pdf",
@@ -157,6 +189,23 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         ]
       },
       {
+        "group": "identity",
+        "title": "Typography and graphic detail",
+        "kicker": "Identity details",
+        "description": "Calligraphic letterforms and cedar-inspired graphic elements studied at close range — the details that give the identity its editorial, hospitality character.",
+        "layout": "two",
+        "items": [
+          {
+            "image": "hacienda-detail-1",
+            "label": "Calligraphic detail"
+          },
+          {
+            "image": "hacienda-detail-2",
+            "label": "Graphic elements"
+          }
+        ]
+      },
+      {
         "group": "applications",
         "title": "A brand designed for the physical environment",
         "kicker": "Stationery · Signage · Hospitality",
@@ -193,7 +242,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     ],
     "builtTo": "Create a refined and consistent visual presence across marketing, digital and on-site applications while remaining connected to the character of the hacienda."
   },
-  "girasolia": {
+  girasolia: {
     "role": "Independent Concept · Brand & Campaign Design",
     "strategy": {
       "title": "One flower, many expressions",
@@ -204,7 +253,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         "group": "identity",
         "title": "Sunflower, expressive type and a warm palette",
         "kicker": "Logo · Guidelines",
-        "description": "A stylized sunflower and expressive typography give the floral brand a distinctive foundation, built around 'Flores que iluminan tus momentos.'",
+        "description": "A stylized sunflower and expressive typography give the floral brand a distinctive foundation, built around 'Flores que iluminan tus momentos.' The guidelines document how the system bends without breaking.",
         "layout": "split",
         "items": [
           {
@@ -234,30 +283,21 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       {
         "group": "applications",
         "title": "A brighter way to say it",
-        "kicker": "Paid social · Campaign system",
+        "kicker": "Paid social · Campaign",
         "description": "Product-, message- and benefit-focused directions explore how one campaign adapts across paid social, CRM and print.",
-        "layout": "feature",
+        "layout": "two",
         "items": [
           {
             "image": "girasolia-campaign",
             "label": "Campaign — key visual",
             "caption": "Concept work — provisional artwork"
-          }
-        ]
-      },
-      {
-        "title": "A brighter way to say it",
-        "kicker": "Paid social",
-        "description": "Three campaign directions explore a consistent message through product, emotional and benefit-led compositions.",
-        "layout": "feature",
-        "items": [
+          },
           {
             "image": "girasolia-paid",
             "label": "Paid social — campaign overview",
             "caption": "Self-initiated campaign exploration"
           }
-        ],
-        "group": "applications"
+        ]
       },
       {
         "group": "applications",
@@ -303,7 +343,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
         "title": "Recognition, redrawn with precision",
         "kicker": "Selected marks",
         "description": "A selection of logo redraws, vector recreations and refinements across jewelry, architecture, ecology, pet care, food and home services.",
-        "layout": "three",
+        "layout": "feature",
         "items": [
           {
             "image": "marks-hero",
@@ -315,7 +355,8 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       {
         "title": "Built to scale",
         "kicker": "Refinement · Adaptation",
-        "description": "Each refinement preserves recognition while improving clarity and scalability for digital and print applications.",
+        "description": "Each refinement preserves recognition while improving clarity and scalability for digital and print applications — from favicon to signage.",
+        "footnote": "Every mark is rebuilt on a clean vector structure, ready for any application size or material.",
         "layout": "two",
         "items": [
           {
@@ -343,7 +384,8 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       {
         "title": "One label architecture, multiple variants",
         "kicker": "Packaging · Retail",
-        "description": "A shared typographic structure and variant color bands explore a consistent shelf presence for a small-batch food range.",
+        "description": "A shared typographic structure and variant color bands explore a consistent shelf presence for a small-batch food range. The fixed architecture keeps the family recognizable as one brand, while each variant reads at a glance.",
+        "footnote": "The concept prioritizes production realities: simple structures, legible hierarchy and economical printing.",
         "layout": "feature",
         "items": [
           {
@@ -367,8 +409,8 @@ export const caseStudies: Record<string, CaseStudyContent> = {
     "sections": [
       {
         "title": "A recognizable handmade-goods range",
-        "kicker": "Amigurumi",
-        "description": "Product presentation gives each handmade character its own space within a consistent brand direction.",
+        "kicker": "Product presentation",
+        "description": "Product presentation gives each handmade character its own space within a consistent brand direction. The product sheets work as both internal reference and customer-facing material.",
         "layout": "three",
         "items": [
           {
@@ -388,7 +430,7 @@ export const caseStudies: Record<string, CaseStudyContent> = {
       {
         "title": "Small details, consistent identity",
         "kicker": "Print · Packaging inserts",
-        "description": "Cards, a thank-you note and a care guide bring the same visual language into the customer's physical experience.",
+        "description": "Cards, a thank-you note and a care guide bring the same visual language into the customer's physical experience — from the parcel insert to the aftercare card that stays with the product.",
         "layout": "three",
         "items": [
           {
