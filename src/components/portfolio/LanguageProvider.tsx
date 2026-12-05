@@ -11,7 +11,9 @@ export function LanguageProvider({ children }: { children: ReactNode }) {
   });
   useEffect(() => {
     document.documentElement.lang = language;
-    document.title = "Bernardo Orozco — Senior Brand & Visual Designer";
+    document.title = language === "es"
+      ? "Bernardo Orozco — Portafolio · Diseño gráfico"
+      : "Bernardo Orozco — Portfolio · Graphic Design";
     const description = translate("Brand identity, visual systems and art direction, with strategy and detail.", language) + " Bernardo Orozco. " + translate("Guadalajara, Mexico · Remote", language);
     document.querySelector('meta[name="description"]')?.setAttribute("content", description);
     document.querySelector('meta[property="og:description"]')?.setAttribute("content", description);

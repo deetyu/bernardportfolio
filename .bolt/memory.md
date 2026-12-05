@@ -10,7 +10,7 @@
 ## Brand personality & voice
 
 - Professional, editorial, with warmth; editorial sophistication combined with portfolio clarity and usability.
-- Case studies now follow an image-led editorial narrative: context → challenge → creative direction → visual system → typography/color/graphic elements (only when documented) → applications/deliverables → outcome.
+- Case studies follow an image-led editorial narrative: context → challenge → creative direction → visual system → typography/color/graphic elements (only when documented) → applications/deliverables → outcome.
 - Each project's storytelling adapts to its actual nature (AR·YA: identity/packaging/digital; Sturio: graphic design & marketing comms, not a brand redesign; Ex Hacienda de Cedros: heritage, typography, signage, hospitality; Girasolía: concept; Selected Marks: logo/vector work; Consumer Product: packaging concept; Amigurumi: brand direction & collateral).
 
 ## Visual design & UX direction
@@ -26,7 +26,8 @@
 ## Decisions, constraints & rationale
 
 - Evolution, not rebuild: refine existing structure/content rather than rebuild.
-- Language logic: first visit auto-detects via `navigator.language` ("es*" → Spanish); manual toggle persists to `localStorage` and takes priority; auto-detect not persisted; fallback to English; `html` `lang` updated dynamically. All new case-study copy is bilingual (EN + ES translations added together).
+- Browser tab title: "Bernardo Orozco — Portfolio · Graphic Design" (EN) / "Bernardo Orozco — Portafolio · Diseño gráfico" (ES); set in initial HTML and updated dynamically by the language provider so it follows the active language; also mirrored in the social-share (OG) title.
+- Language logic: first visit auto-detects via `navigator.language` ("es*" → Spanish); manual toggle persists to `localStorage` and takes priority; auto-detect not persisted; fallback to English; `html` `lang` updated dynamically. All new copy is bilingual (EN + ES added together).
 - Images resolve via `projectImages.ts` at runtime: some as files, some as `.asset.json` pointers with valid URLs — missing-file warnings in checks can be false positives for pointer images.
 - Placeholders only exist in an old unrouted `ProjectDetail` page (inaccessible to visitors); they were left there.
 - Bun is the test runner (not always available; passing build is the practical check).
