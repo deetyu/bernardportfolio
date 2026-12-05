@@ -5,12 +5,10 @@ import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ProjectCard } from "@/components/shared/ProjectCard";
 import { PortfolioHeader } from "@/components/portfolio/PortfolioHeader";
-import { OpeningIntro } from "@/components/portfolio/OpeningIntro";
 import { CaseStudyOverlay } from "@/components/portfolio/CaseStudyOverlay";
 import { FilteredProjectGrid, ProjectFilterControls, useProjectFilter } from "@/components/portfolio/ProjectFilters";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
 import { useDividerReveal } from "@/hooks/useDividerReveal";
-import { useIntroSequence } from "@/hooks/useIntroSequence";
 import { moreWork } from "@/data/additionalWork";
 import { EMAIL, aboutCopy, heroCopy, explorations, portfolioProjects, processSteps, socials, systemSteps, canonicalProjectSlug, selectedProjectSlugs, additionalProjectSlugs } from "@/data/portfolio";
 import { filterProjectCollection } from "@/data/portfolioRules";
@@ -62,29 +60,24 @@ export default function Index() {
   const closeProject = () => navigate(overlayOrigin.current.startsWith("/work/") ? "/#projects" : overlayOrigin.current, { replace: true });
   const rememberOrigin = () => { overlayOrigin.current = location.pathname + location.hash; };
 
-  const heroNameRef = useRef<HTMLHeadingElement>(null);
-  const { phase: introPhase, skip: skipIntro } = useIntroSequence(heroNameRef);
-  const introActive = introPhase !== "done" && introPhase !== "hidden";
-
-  return <div className="min-h-dvh bg-background text-foreground" data-intro-active={introActive} data-intro-phase={introPhase}>
-    <OpeningIntro phase={introPhase} onSkip={skipIntro} />
+  return <div className="min-h-dvh bg-background text-foreground">
     <a href="#projects" className="sr-only focus:not-sr-only focus:fixed focus:top-2 focus:left-2 focus:z-50 focus:bg-background focus:p-3">{t("Skip to main content")}</a>
-    <PortfolioHeader headerHidden={introActive} />
+    <PortfolioHeader />
     <main id="top">
       <section className="hero-surface flex min-h-svh flex-col pt-24" data-hero>
         <div className="portfolio-wrap flex flex-1 flex-col items-center justify-center py-10 text-center md:py-12">
-          <p className="hero-role hero-fade" style={{ animationDelay: "300ms" }}>{t("Senior Brand & Visual Designer")}</p>
-          <h1 ref={heroNameRef} className="hero-name text-ink">
-            <span className="block overflow-hidden"><span className="hero-name-line block">Bernardo</span></span>
-            <span className="block overflow-hidden"><span className="hero-name-line hero-name-line-second block">Orozco<span className="text-primary">.</span></span></span>
+          <p className="hero-role">{t("Senior Brand & Visual Designer")}</p>
+          <h1 className="hero-name text-ink">
+            <span className="block overflow-hidden"><span className="block">Bernardo</span></span>
+            <span className="block overflow-hidden"><span className="block">Orozco<span className="text-primary">.</span></span></span>
           </h1>
-          <p className="hero-fade mt-7 max-w-xl text-base leading-relaxed text-ink-light md:mt-8 md:text-lg" style={{ animationDelay: "300ms" }}>{t(heroCopy.subtitle)}</p>
-          <div className="hero-fade mt-7 flex flex-wrap justify-center gap-3 md:mt-8" style={{ animationDelay: "440ms" }}>
+          <p className="mt-7 max-w-xl text-base leading-relaxed text-ink-light md:mt-8 md:text-lg">{t(heroCopy.subtitle)}</p>
+          <div className="mt-7 flex flex-wrap justify-center gap-3 md:mt-8">
             <Button asChild variant="ink" className="h-12 min-w-36 px-6"><a href="#projects">{t("View projects")}</a></Button>
             <Button asChild variant="inkOutline" className="h-12 min-w-36 px-6"><a href="#contact">{t("Contact me")}</a></Button>
           </div>
         </div>
-        <div className="hero-fade portfolio-wrap flex items-end justify-between gap-5 pb-7 pt-5 md:pb-9" style={{ animationDelay: "620ms" }}>
+        <div className="portfolio-wrap flex items-end justify-between gap-5 pb-7 pt-5 md:pb-9">
           <p className="flex max-w-[220px] items-center gap-2 text-[9px] uppercase tracking-[0.12em] text-ink-light md:max-w-none md:text-[10px]"><span className="hero-dot h-1.5 w-1.5 shrink-0 rounded-full bg-primary" aria-hidden="true" />{t(heroCopy.available)}</p>
           <a href="#projects" className="hero-scroll-cue shrink-0 text-[9px] uppercase tracking-[0.12em] text-ink-light md:text-[10px]">{t(heroCopy.scroll)}</a>
         </div>
