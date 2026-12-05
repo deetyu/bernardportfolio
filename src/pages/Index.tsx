@@ -66,7 +66,6 @@ export default function Index() {
     <main id="top">
       <section className="hero-surface flex min-h-svh flex-col pt-24" data-hero>
         <div className="portfolio-wrap flex flex-1 flex-col items-center justify-center py-10 text-center md:py-12">
-          <p className="hero-role">{t("Senior Brand & Visual Designer")}</p>
           <h1 className="hero-name text-ink">
             <span className="block overflow-hidden"><span className="block">Bernardo</span></span>
             <span className="block overflow-hidden"><span className="block">Orozco<span className="text-primary">.</span></span></span>

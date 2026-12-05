@@ -10,7 +10,7 @@ export const portfolioSpanish: Record<string, string> = {
   "Brand identity, visual systems and art direction": "Identidad de marca, sistemas visuales y dirección de arte",
   "Available for new projects": "Disponible para nuevos proyectos",
   "Guadalajara, Mexico · Remote": "Guadalajara, México · Remoto",
-  "Senior Brand & Visual Designer": "Senior Brand & Visual Designer",
+  "Senior Brand & Visual Designer": "Diseñador sénior de marca y visual",
   "View projects": "Ver proyectos", "Contact me": "Contactar",
   "Selected projects": "Proyectos seleccionados", "Identity in context.": "Identidad en contexto.",
   "From the first idea to its last application. A selection of brand, packaging and digital projects.": "De la primera idea a su última aplicación. Una selección de proyectos de marca, packaging y digital.",

@@ -72,7 +72,7 @@ export const processSteps = [
 export const explorations = [{ slug: "girasolia", label: "Campaign exploration" }, { slug: "selected-marks", label: "Logo refinement" }, { slug: "craft-studio", label: "Handmade, thoughtfully presented" }];
 export const heroCopy = {
   label: "Portfolio · Brand identity",
-  subtitle: "Brand identity, visual systems and art direction, with strategy and detail.",
+  subtitle: "Senior Brand & Visual Designer",
   available: "Available for new projects",
   scroll: "Scroll ↓",
 };
