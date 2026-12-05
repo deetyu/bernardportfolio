@@ -88,7 +88,7 @@ test("the same reusable filter handles curated and temporary collections", () =>
  expect(filterProjectCollection([{ slug: "new", categories: ["Packaging", "Digital"] }], "Digital")).toHaveLength(1);
 });
 test("navigation remains unchanged and next-project loops through all seven cases", () => {
- expect(navigation.map(item => item.id)).toEqual(["top", "projects", "systems", "process", "about", "contact"]);
+ expect(navigation.map(item => item.id)).toEqual(["top", "projects", "more-work", "what-i-do", "about", "contact"]);
  const slugs = [...selectedProjectSlugs, ...additionalProjectSlugs];
  expect(nextSlug(slugs, "arya-cosmetics")).toBe("sturio");
  expect(nextSlug(slugs, "craft-studio")).toBe("arya-cosmetics");

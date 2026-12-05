@@ -7,7 +7,7 @@ export function matchesFilter(project: { categories: readonly ProjectCategory[] 
 export function filterProjectCollection<T extends { categories: readonly ProjectCategory[] }>(projects: readonly T[], filter: ProjectFilter): T[] {
   return projects.filter(project => matchesFilter(project, filter));
 }
-export const navigation = [{ id: "top", label: "Home" }, { id: "projects", label: "Projects" }, { id: "systems", label: "Systems" }, { id: "process", label: "Process" }, { id: "about", label: "About" }, { id: "contact", label: "Contact" }];
+export const navigation = [{ id: "top", label: "Home" }, { id: "projects", label: "Projects" }, { id: "more-work", label: "More Work" }, { id: "what-i-do", label: "What I Do" }, { id: "about", label: "About" }, { id: "contact", label: "Contact" }];
 export const EMAIL = "boboteme@gmail.com";
 export const selectedProjectSlugs = ["arya-cosmetics", "sturio", "ex-hacienda-de-cedros", "girasolia"];
 export const additionalProjectSlugs = ["selected-marks", "consumer-product", "craft-studio"];

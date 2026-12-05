@@ -10,7 +10,7 @@ import { FilteredProjectGrid, ProjectFilterControls, useProjectFilter } from "@/
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
 import { useDividerReveal } from "@/hooks/useDividerReveal";
 import { moreWork } from "@/data/additionalWork";
-import { EMAIL, aboutCopy, heroCopy, explorations, portfolioProjects, processSteps, socials, systemSteps, canonicalProjectSlug, selectedProjectSlugs, additionalProjectSlugs } from "@/data/portfolio";
+import { EMAIL, aboutCopy, heroCopy, portfolioProjects, processSteps, socials, systemSteps, canonicalProjectSlug, selectedProjectSlugs, additionalProjectSlugs } from "@/data/portfolio";
 import { filterProjectCollection } from "@/data/portfolioRules";
 import sturioDetail from "@/assets/projects/sturio-detail-1.jpg";
 
@@ -41,8 +41,8 @@ export default function Index() {
   const selected = portfolioProjects.find(project => project.slug === canonicalSlug);
   const primary = portfolioProjects.filter(project => selectedProjectSlugs.includes(project.slug));
   const additional = portfolioProjects.filter(project => additionalProjectSlugs.includes(project.slug));
-  const shownAdditional = filterProjectCollection(additional, displayFilter);
-  const shownCount = filterProjectCollection([...portfolioProjects, ...moreWork], displayFilter).length;
+  const moreSelected = [...moreWork, ...additional];
+  const shownCount = filterProjectCollection([...primary, ...moreSelected], displayFilter).length;
   useEffect(() => {
     if (slug && canonicalSlug && slug !== canonicalSlug) navigate(`/work/${canonicalSlug}`, { replace: true });
   }, [slug, canonicalSlug, navigate]);
@@ -93,57 +93,32 @@ export default function Index() {
           <FilteredProjectGrid projects={primary} filter={displayFilter} isTransitioning={isTransitioning} gridId="selected">
             {project => <ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" onOpen={rememberOrigin} />}
           </FilteredProjectGrid>
-          {shownAdditional.length > 0 && <div className="mt-16 md:mt-20" data-additional-work>
-            <h3 className="portfolio-label mb-7">{t("Additional Work")}</h3>
-            <FilteredProjectGrid projects={additional} filter={displayFilter} isTransitioning={isTransitioning} gridId="additional">
-              {project => <ProjectCard id={`project-${project.slug}`} slug={project.slug} title={project.title} category={project.category} image={project.image} imageFit="cover" badge={project.kind === "concept" ? "Concept Project" : undefined} onOpen={rememberOrigin} />}
-            </FilteredProjectGrid>
-          </div>}
         </div>
       </Section>
 
-      <Section id="systems" className="bg-cream-dark">
+      <Section id="more-work" >
         <div className="portfolio-wrap">
-          <ScrollReveal><SectionTitle number="02" label="Systems" title="A brand is more than a logo." text="I build visual languages that stay coherent as they move between products, platforms and people." /></ScrollReveal>
-          <div className="grid gap-9 md:grid-cols-12 md:items-center">
-            <Link to="/work/sturio" onClick={rememberOrigin} className="group block md:col-span-7" aria-label={`${t("View Project")} — Sturio`}><img src={sturioDetail} alt={t("Corporate identity overview")} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.01]" /></Link>
-            <div className="space-y-7 md:col-span-4 md:col-start-9">{systemSteps.map((step, index) => <div key={step.title}><p className="portfolio-label mb-2 text-primary">{String(index + 1).padStart(2, "0")}</p><h3 className="text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div>
-          </div>
-        </div>
-      </Section>
-
-      <Section id="exploration">
-        <div className="portfolio-wrap">
-          <ScrollReveal><SectionTitle number="+" label="Exploration" title="Room to experiment." text="Campaign concepts, graphic studies and small details that open up new directions." /></ScrollReveal>
-          <div className="grid gap-7 sm:grid-cols-3">{explorations.map(item => {
-            const project = portfolioProjects.find(project => project.slug === item.slug);
-            return project ? <Link key={item.slug} to={`/work/${item.slug}`} onClick={rememberOrigin} className="group block"><div className="aspect-square overflow-hidden bg-cream-dark"><img src={project.image} alt={t(item.label)} loading="lazy" className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]" /></div><div className="mt-4 flex items-baseline justify-between gap-2"><h3 className="text-xl">{t(item.label)}</h3><ArrowUpRight size={16} className="shrink-0 text-primary" /></div></Link> : null;
-          })}</div>
-        </div>
-      </Section>
-
-      <Section id="more-work" className="bg-cream-dark">
-        <div className="portfolio-wrap">
-          <ScrollReveal><SectionTitle number="+" label="More Selected Work" title="More selected work." text="A broader view of practice areas — packaging, identity, digital content, advertising and campaigns." /></ScrollReveal>
-          <div className="mb-8"><ProjectFilterControls filter={filter} onChange={setFilter} /></div>
-          <FilteredProjectGrid projects={moreWork} filter={displayFilter} isTransitioning={isTransitioning} gridId="temporary">
-            {item =>
-              <Link to={`/project/${item.slug}`} className="project-card group flex h-full flex-col focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink" aria-label={`${t(item.title)} — ${t("View Project")}`}>
-                <div className="mb-4 flex aspect-[3/2] w-full items-center justify-center bg-cream-darker">
-                  <span className="text-[10px] uppercase tracking-[0.2em] text-ink-muted">{t("Artwork coming soon")}</span>
-                </div>
+          <ScrollReveal><SectionTitle number="02" label="More Selected Work" title="More selected work." text="A broader view of practice areas — packaging, identity, digital content, advertising and campaigns." /></ScrollReveal>
+                    <FilteredProjectGrid projects={moreSelected} filter={displayFilter} isTransitioning={isTransitioning} gridId="more">
+            {item => "caseStudy" in item
+              ? <ProjectCard id={`project-${item.slug}`} slug={item.slug} title={item.title} category={item.category} image={item.image} imageFit="cover" badge={item.kind === "concept" ? "Concept Project" : undefined} onOpen={rememberOrigin} />
+              : <Link to={`/project/${item.slug}`} className="project-card group flex h-full flex-col focus-visible:outline focus-visible:outline-1 focus-visible:outline-offset-4 focus-visible:outline-ink" aria-label={`${t(item.title)} — ${t("View Project")}`}>
+                {item.image ? <img src={item.image} alt={t(item.title)} loading="lazy" className="mb-4 aspect-[3/2] w-full object-cover" /> : <div className="mb-4 flex aspect-[3/2] w-full items-center justify-center bg-cream-darker"><span className="text-[10px] uppercase tracking-[0.2em] text-ink-muted">{t("Artwork coming soon")}</span></div>}
                 <h3 className="font-serif text-xl leading-snug text-ink transition-opacity duration-300 group-hover:opacity-70">{t(item.title)}</h3>
                 <p className="mt-1.5 text-[10px] uppercase tracking-[0.15em] text-ink-muted">{t(item.category)}</p>
-              </Link>
-            }
+              </Link>}
           </FilteredProjectGrid>
         </div>
       </Section>
 
-      <Section id="process" className="bg-cream-dark">
+      <Section id="what-i-do" className="bg-cream-dark">
         <div className="portfolio-wrap">
-          <ScrollReveal><SectionTitle number="03" label="Process" title="Clarity at every step." text="Listen, define, build, refine. A considered process with room for collaboration." /></ScrollReveal>
-          <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-4">{processSteps.map((step, index) => <div key={step.title}><span className="font-serif italic text-5xl text-primary/50">{String(index + 1).padStart(2, "0")}</span><h3 className="mt-5 text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div>
+          <ScrollReveal><SectionTitle number="03" label="What I Do" title="A brand is more than a logo." text="I build visual languages that stay coherent as they move between products, platforms and people." /></ScrollReveal>
+          <div className="grid gap-9 md:grid-cols-12 md:items-center">
+            <Link to="/work/sturio" onClick={rememberOrigin} className="group block md:col-span-7" aria-label={`${t("View Project")} — Sturio`}><img src={sturioDetail} alt={t("Corporate identity overview")} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.01]" /></Link>
+            <div className="space-y-7 md:col-span-4 md:col-start-9">{systemSteps.map((step, index) => <div key={step.title}><p className="portfolio-label mb-2 text-primary">{String(index + 1).padStart(2, "0")}</p><h3 className="text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div>
+          </div>
+          <div className="mt-16 md:mt-20"><h3 className="portfolio-label mb-8">{t("Process")}</h3><div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-4">{processSteps.map((step, index) => <div key={step.title}><span className="font-serif italic text-5xl text-primary/50">{String(index + 1).padStart(2, "0")}</span><h3 className="mt-5 text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div></div>
         </div>
       </Section>
 

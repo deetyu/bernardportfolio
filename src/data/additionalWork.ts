@@ -11,7 +11,14 @@ export type MoreWorkItem = {
   category: string;
   categories: ProjectCategory[];
   description: string;
+  /** "client" or "concept" once confirmed; leave undefined when unknown. */
+  kind?: "client" | "concept";
+  /** Only set when confirmed. */
+  year?: string;
+  /** Cover artwork; when empty the card shows a placeholder. */
   image?: string;
+  /** Real gallery images only — never repeat images to fill space. */
+  gallery?: string[];
 };
 
 export const moreWork: MoreWorkItem[] = [
