@@ -66,5 +66,5 @@
 
 # Editorial opening intro
 
-- [ ] Replace the opening with an empty screen, radial geometric star, same-element name reveal and seamless hero transition in 2.5–3 seconds.
-- [ ] Verify session-only playback, Skip Intro, reduced motion, shared links and desktop/mobile framing without changing other sections.
+- [x] Replace the opening with an empty screen, radial geometric star, same-element name reveal and seamless hero transition in 2.5–3 seconds.
+- [x] Verify session-only playback, Skip Intro, reduced motion, shared links and desktop/mobile framing without changing other sections.
