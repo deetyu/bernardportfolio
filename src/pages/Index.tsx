@@ -43,6 +43,7 @@ export default function Index() {
   const additional = portfolioProjects.filter(project => additionalProjectSlugs.includes(project.slug));
   const moreSelected = [...moreWork, ...additional];
   const shownCount = filterProjectCollection([...primary, ...moreSelected], displayFilter).length;
+  const selectedCount = filterProjectCollection(primary, displayFilter).length;
   useEffect(() => {
     if (slug && canonicalSlug && slug !== canonicalSlug) navigate(`/work/${canonicalSlug}`, { replace: true });
   }, [slug, canonicalSlug, navigate]);
@@ -85,7 +86,7 @@ export default function Index() {
       <Section id="projects" className="pt-6 md:pt-8">
         <div className="portfolio-wrap">
           <div className="mb-8 flex flex-col justify-between gap-6 md:flex-row md:items-end">
-            <div><p className="portfolio-label mb-4"><span className="mr-3 text-primary">01</span>{t("Selected projects")}</p><h2 className="portfolio-section-title">{t("Identity in context.")}</h2></div>
+            <div><p className="portfolio-label mb-4"><span className="mr-3 text-primary">01</span>{t("Selected projects")}<span data-project-count aria-label={`${selectedCount} ${t("projects shown")}`} className="ml-3 inline-block min-w-6 tabular-nums text-ink-muted">({selectedCount})</span></p><h2 className="portfolio-section-title">{t("Identity in context.")}</h2></div>
             <ProjectFilterControls filter={filter} onChange={setFilter} />
           </div>
           {slug && !selected && <p role="status" className="mb-6 text-primary">{t("Project not found")}. {t("This project isn't available. Explore the current selection below.")}</p>}
@@ -111,6 +112,19 @@ export default function Index() {
         </div>
       </Section>
 
+      <Section id="process" className="border-t-0 before:hidden">
+        <div className="portfolio-wrap">
+          <ScrollReveal><div className="mb-9 md:mb-12"><p className="portfolio-label mb-5">{t("Process")}</p><h2 className="portfolio-section-title">{t("My Approach")}</h2></div></ScrollReveal>
+          <ol className="grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+            {processSteps.map((step, index) => <li key={step.title}><ScrollReveal delay={index * 60}>
+              <span className="font-serif text-4xl italic text-primary/60" aria-hidden="true">{String(index + 1).padStart(2, "0")}</span>
+              <h3 className="mt-4 font-serif text-2xl">{t(step.title)}</h3>
+              <p className="mt-3 max-w-xs text-sm leading-relaxed text-ink-light">{t(step.text)}</p>
+            </ScrollReveal></li>)}
+          </ol>
+        </div>
+      </Section>
+
       <Section id="what-i-do" className="bg-cream-dark">
         <div className="portfolio-wrap">
           <ScrollReveal><SectionTitle number="03" label="What I Do" title="A brand is more than a logo." text="I build visual languages that stay coherent as they move between products, platforms and people." /></ScrollReveal>
@@ -118,7 +132,6 @@ export default function Index() {
             <Link to="/work/sturio" onClick={rememberOrigin} className="group block md:col-span-7" aria-label={`${t("View Project")} — Sturio`}><img src={sturioDetail} alt={t("Corporate identity overview")} loading="lazy" className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-[1.01]" /></Link>
             <div className="space-y-7 md:col-span-4 md:col-start-9">{systemSteps.map((step, index) => <div key={step.title}><p className="portfolio-label mb-2 text-primary">{String(index + 1).padStart(2, "0")}</p><h3 className="text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div>
           </div>
-          <div className="mt-16 md:mt-20"><h3 className="portfolio-label mb-8">{t("Process")}</h3><div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-4">{processSteps.map((step, index) => <div key={step.title}><span className="font-serif italic text-5xl text-primary/50">{String(index + 1).padStart(2, "0")}</span><h3 className="mt-5 text-2xl">{t(step.title)}</h3><p className="mt-3 text-sm leading-relaxed">{t(step.text)}</p></div>)}</div></div>
         </div>
       </Section>
 

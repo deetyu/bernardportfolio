@@ -5,7 +5,8 @@ import { ArrowLeft, ArrowRight, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { ProjectSections } from "@/components/project/ProjectSections";
-import { getIdentityDetails, illustratedSections, nextProjectSlug, prevProjectSlug, type PortfolioProject } from "@/data/portfolio";
+import { ProjectImage } from "@/components/project/ProjectImage";
+import { getIdentityDetails, nextProjectSlug, prevProjectSlug, type PortfolioProject } from "@/data/portfolio";
 import { useLanguage } from "./LanguageProvider";
 import { LanguageSwitch } from "./LanguageSwitch";
 
@@ -24,9 +25,9 @@ export function CaseStudyOverlay({ project, onClose }: { project?: PortfolioProj
       <Dialog.Overlay className="fixed inset-0 z-50 bg-ink/35 backdrop-blur-sm data-[state=open]:animate-in data-[state=open]:fade-in duration-200" />
       <Dialog.Content aria-describedby="case-overview" onCloseAutoFocus={event => { event.preventDefault(); document.querySelector<HTMLAnchorElement>(`#project-${project?.slug}`)?.focus(); }} className="portfolio-dialog fixed inset-x-0 bottom-0 top-0 z-50 flex flex-col bg-background focus:outline-none data-[state=open]:animate-in data-[state=open]:fade-in-0 data-[state=open]:slide-in-from-bottom-8 data-[state=open]:duration-500 md:inset-x-6 md:bottom-6 md:top-6 lg:inset-x-12">
         <div className="flex shrink-0 items-center justify-between gap-3 px-6 py-4 md:px-10">
-          <button type="button" onClick={onClose} className="editorial-link inline-flex items-center gap-2 text-[11px] uppercase tracking-[0.2em] text-ink-light hover:text-ink">
+          <Button variant="ghost" onClick={onClose} className="editorial-link h-auto rounded-none p-0 text-[11px] uppercase tracking-[0.2em] text-ink-light hover:bg-transparent hover:text-ink">
             <ArrowLeft size={14} />{t("Back to all projects")}
-          </button>
+          </Button>
           <div className="flex items-center gap-4"><LanguageSwitch /><Dialog.Close asChild><Button variant="ghost" size="icon" className="rounded-none" aria-label={t("Close project")} title={t("Close project")}><X size={22} /></Button></Dialog.Close></div>
         </div>
         {project && study && <div ref={scrollRef} className="min-h-0 flex-1 overflow-y-auto overscroll-contain">
@@ -59,7 +60,7 @@ export function CaseStudyOverlay({ project, onClose }: { project?: PortfolioProj
                 </Dialog.Description>
               </ScrollReveal>
               <ScrollReveal delay={200}>
-                <img src={project.image} alt={t(project.title)} className="mt-12 aspect-[16/9] w-full bg-cream-dark object-cover" />
+                <ProjectImage src={project.image} alt={t(project.title)} loading="eager" className="mt-8 max-h-[50vh] bg-cream-dark" imageClassName="max-h-[50vh] object-contain" />
               </ScrollReveal>
             </div>
           </header>
@@ -82,7 +83,7 @@ export function CaseStudyOverlay({ project, onClose }: { project?: PortfolioProj
           </section>
 
           {/* 3 · Visual presentation + 4 · Design system (sections) */}
-          <ProjectSections sections={illustratedSections(study.sections)} projectTitle={project.title} />
+          <ProjectSections sections={study.sections} excludedImages={[project.image]} projectTitle={project.title} />
 
           {/* Identity system details, when documented */}
           {study.strategy && identity && (
@@ -116,6 +117,7 @@ export function CaseStudyOverlay({ project, onClose }: { project?: PortfolioProj
           <section className="cs-section bg-cream-dark">
             <div className="cs-container flex flex-wrap items-center justify-between gap-5">
               {prev && <Button asChild variant="ghost" className="rounded-none"><Link to={`/work/${prev}`}><ArrowLeft />{t("Previous Project")}</Link></Button>}
+              <Button variant="ghost" onClick={onClose} className="rounded-none">{t("Back to all projects")}</Button>
               <Button asChild className="rounded-none"><Link to={`/work/${next ?? project.slug}`}>{t("Next Project")}<ArrowRight /></Link></Button>
             </div>
           </section>

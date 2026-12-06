@@ -1,6 +1,8 @@
 import { ScrollReveal } from "@/components/shared/ScrollReveal";
 import { projectImage } from "@/data/projectImages";
 import { useLanguage } from "@/components/portfolio/LanguageProvider";
+import { ProjectImage } from "./ProjectImage";
+import { prepareEditorialSections } from "@/lib/editorialImages";
 
 export type ProjectSectionItem = {
   image?: string;
@@ -23,7 +25,7 @@ export type ProjectSection = {
   description?: string;
   footnote?: string;
   group?: "identity" | "applications";
-  layout?: "single" | "feature" | "split" | "two" | "three";
+  layout?: "single" | "feature" | "split" | "two" | "three" | "grid";
   items: ProjectSectionItem[];
 };
 
@@ -44,18 +46,11 @@ function Figure({ image, label, caption, ratio = "landscape", alt }: ProjectSect
   const { t } = useLanguage();
   const imageUrl = image ? projectImage(image) : undefined;
   const frameClassName = ratioClass[ratio] ?? ratioClass.landscape;
+  if (!imageUrl) return null;
 
   return (
     <figure className="cs-figure">
-      {imageUrl ? (
-        <div className={`${frameClassName} overflow-hidden bg-cream-darker`}>
-          <img src={imageUrl} alt={alt} className="h-full w-full object-cover" loading="lazy" />
-        </div>
-      ) : (
-        <div className={`${frameClassName} flex items-center justify-center bg-cream-darker`}>
-          <span className="cs-label text-ink-muted">{t(label ?? alt)}</span>
-        </div>
-      )}
+      <ProjectImage src={imageUrl} alt={alt} caption={caption ? t(caption) : undefined} className={`${frameClassName} bg-cream-darker`} imageClassName="h-full object-contain" />
       {(label || caption) && (
         <figcaption className="cs-caption">
           {label && <span className="cs-label">{t(label)}</span>}
@@ -80,15 +75,16 @@ function SectionHeading({ section, index }: { section: ProjectSection; index: nu
   );
 }
 
-export function ProjectSections({ sections, projectTitle }: { sections: ProjectSection[]; projectTitle: string }) {
+export function ProjectSections({ sections, projectTitle, excludedImages = [] }: { sections: ProjectSection[]; projectTitle: string; excludedImages?: readonly string[] }) {
   const { t } = useLanguage();
+  const prepared = prepareEditorialSections(sections, projectImage, excludedImages);
   const alt = (item: ProjectSectionItem) => `${t(projectTitle)} — ${t(item.label ?? "")}`;
 
   return (
     <>
-      {sections.map((section, i) => {
+      {prepared.map((section, i) => {
         const layout = section.layout === "single" ? "feature" : section.layout ?? "two";
-        const showGroup = section.group && section.group !== sections[i - 1]?.group;
+        const showGroup = section.group && section.group !== prepared[i - 1]?.group;
         const reverse = i % 2 === 1;
 
         return (
@@ -145,7 +141,7 @@ export function ProjectSections({ sections, projectTitle }: { sections: ProjectS
                       )}
                     </div>
                   </ScrollReveal>
-                  <div className={`grid gap-8 ${layout === "two" ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"}`}>
+                  <div className={`grid gap-8 ${layout === "grid" ? "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3" : layout === "two" && section.items.length > 1 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-1"}`}>
                     {section.items.map((item, j) => (
                       <ScrollReveal key={`${item.image ?? item.label}-${j}`} delay={layout === "two" ? (j % 2) * 120 : 0}>
                         <Figure {...item} alt={alt(item)} />

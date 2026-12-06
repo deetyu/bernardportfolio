@@ -51,6 +51,14 @@ test("requested filters still select the curated projects", () => {
  expect(filterProjectCollection(projects, "All")).toHaveLength(7);
  expect(matchesFilter(projects.find(project => project.slug === "sturio"), "Branding")).toBe(false);
 });
+test("Selected Projects count reflects only its four unique cases for every category", () => {
+ const selected = projects.filter(project => selectedProjectSlugs.includes(project.slug));
+ for (const [filter, count] of [["All", 4], ["Branding", 3], ["Packaging", 1], ["Digital", 4], ["Campaigns", 2]]) {
+  const visible = filterProjectCollection(selected, filter);
+  expect(visible.length).toBe(count);
+  expect(new Set(visible.map(project => project.slug)).size).toBe(count);
+ }
+});
 const assignments = [
  ["AR·YA Cosmetics", ["Branding", "Packaging", "Digital"]],
  ["Sturio", ["Digital", "Campaigns"]],

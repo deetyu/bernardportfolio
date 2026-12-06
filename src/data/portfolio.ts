@@ -1,6 +1,7 @@
 import { projects } from "./projects";
 import { caseStudies } from "./caseStudies";
 import { projectImage } from "./projectImages";
+import { prepareEditorialSections } from "@/lib/editorialImages";
 import type { ProjectSection } from "@/components/project/ProjectSections";
 import arya from "@/assets/projects/arya-hero.jpg";
 import sturio from "@/assets/projects/sturio-hero.jpg";
@@ -39,14 +40,14 @@ export function nextProjectSlug(slug: string) {
 export function prevProjectSlug(slug: string) {
   const slugs = portfolioProjects.map(project => project.slug);
   const index = slugs.indexOf(slug);
-  if (index <= 0) return undefined;
-  return slugs[index - 1];
+  if (index < 0) return undefined;
+  return slugs[(index - 1 + slugs.length) % slugs.length];
 }
 
 // Keep original references intact. Overlay applications only show documented images;
 // proposed, unillustrated slots remain in the original case-study data for planning.
-export function illustratedSections(sections: ProjectSection[]): ProjectSection[] {
-  return sections.map(section => ({ ...section, items: section.items.filter(item => item.image && projectImage(item.image)) })).filter(section => section.items.length > 0);
+export function illustratedSections(sections: ProjectSection[], excluded: readonly string[] = []): ProjectSection[] {
+  return prepareEditorialSections(sections, projectImage, excluded);
 }
 const identityDetails: Record<string, { palette: string; typography: string }> = {
   "arya-cosmetics": { palette: "Restrained tones supporting a clear product hierarchy.", typography: "Structured typography with a precise, professional rhythm." },
@@ -64,10 +65,10 @@ export const systemSteps = [
   { title: "Applications & scale", text: "Packaging, digital and campaigns. One identity, ready for different formats and moments." },
 ];
 export const processSteps = [
-  { title: "Understand", text: "Context, audience and the real challenge. The right questions come first." },
-  { title: "Define", text: "A central idea and a visual direction that give the project a clear foundation." },
-  { title: "Build", text: "An identity system, tested across the applications where it needs to work." },
-  { title: "Refine & deliver", text: "Resolve the details. Prepare the files and guidelines for consistent execution." },
+  { title: "Understand", text: "Learn about the brand, audience and project goals." },
+  { title: "Define", text: "Establish the creative direction and visual approach." },
+  { title: "Design", text: "Develop the identity, assets and visual system." },
+  { title: "Apply", text: "Adapt and prepare the work across relevant touchpoints." },
 ];
 export const explorations = [{ slug: "girasolia", label: "Campaign exploration" }, { slug: "selected-marks", label: "Logo refinement" }, { slug: "craft-studio", label: "Handmade, thoughtfully presented" }];
 export const heroCopy = {

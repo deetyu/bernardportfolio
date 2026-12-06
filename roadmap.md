@@ -1,5 +1,11 @@
 # Portfolio content update
 
+# Editorial structure and project navigation
+
+- [x] Add a filtered count for Selected Projects and move the four-step My Approach between More Selected Work and What I Do.
+- [x] Reuse editorial layouts with unique documented images, click-to-expand, previous/next and return navigation.
+- [x] Verify filters, both languages, project links, image viewing and responsive layouts; finish the outstanding homepage organization checks.
+
 - [x] Integrate PDF case-study narratives without changing the established editorial direction.
 - [x] Add Girasolía and retain existing selected-work pages and links.
 - [x] Use suitable PDF artwork where available; identify provisional campaign concepts accurately.

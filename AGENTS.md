@@ -10,3 +10,4 @@
 - Keep consolidated project URLs as aliases to parent cases and retain unused source sections in an unimported archive so curation does not destroy artwork references or imply unverified authorship.
 - Store category arrays on each project object and use the shared category predicate, controls and animated grid for every filterable portfolio collection; this keeps multi-category membership consistent without duplicate projects or navigation.
 - Render homepage content directly without mounting the opening-intro layer or hook; keeping entry effects disconnected prevents hidden content and session-dependent delays.
+- Resolve and deduplicate documented artwork before rendering editorial sections, excluding the cover; use the shared accessible image dialog for expansion so no project needs repeated or empty visual slots.

@@ -1,4 +1,10 @@
 export const portfolioSpanish: Record<string, string> = {
+  "My Approach": "Mi enfoque", "Design": "Diseñar", "Apply": "Aplicar",
+  "Learn about the brand, audience and project goals.": "Conocer la marca, la audiencia y los objetivos del proyecto.",
+  "Establish the creative direction and visual approach.": "Establecer la dirección creativa y el enfoque visual.",
+  "Develop the identity, assets and visual system.": "Desarrollar la identidad, las piezas y el sistema visual.",
+  "Adapt and prepare the work across relevant touchpoints.": "Adaptar y preparar el trabajo para los puntos de contacto relevantes.",
+  "Expand image": "Ampliar imagen", "Close image": "Cerrar imagen",
   "Home": "Inicio", "About": "Sobre mí", "Portfolio · Brand identity": "Portafolio · Identidad de marca", "Scroll ↓": "Desliza ↓",
   "Brand identity, visual systems and art direction, with strategy and detail.": "Identidad de marca, sistemas visuales y dirección de arte, con estrategia y detalle.",
   "Design with intention.": "Diseño con intención.",
